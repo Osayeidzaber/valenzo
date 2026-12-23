@@ -14,7 +14,7 @@ function arrange(stage, turn) {
     const distance = Math.abs(offset);
     const near = Math.min(distance, 1);
     const away = near * near * (3 - 2 * near);
-    const x = Math.sign(offset) * (near * 0.69 + (distance - near) * 0.52) * height;
+    const x = Math.sign(offset) * (near * 0.46 + (distance - near) * 0.3) * height;
     const edge = Math.min(Math.max(count / 2 - distance, 0), 1);
     const { style } = figures[i];
     style.transform = `translate3d(${x}px, 0, 0) scale(${mix(1, 0.62, away)})`;

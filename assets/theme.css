@@ -172,7 +172,7 @@ body:has(.gate[open]) .hero__copy > * { animation-play-state: paused; }
 }
 
 /* Looks */
-.looks { overflow: hidden; padding-top: clamp(3rem, 5vw, 4.5rem); }
+.looks { overflow: hidden; padding-top: clamp(3rem, 5vw, 4.5rem); background: linear-gradient(var(--paper), #1b1b1e 45%, #222226 68%, var(--paper) 98%); }
 .script { text-align: center; font-family: "Pinyon Script", "Snell Roundhand", cursive; font-weight: 400; letter-spacing: 0; font-size: clamp(2.5rem, 4.2vw, 3.75rem); line-height: 1.15; }
 .looks__stage { position: relative; height: max(36rem, 82svh); }
 .looks__app { position: absolute; inset: 0; }
@@ -181,7 +181,7 @@ body:has(.gate[open]) .hero__copy > * { animation-play-state: paused; }
 .looks__title span { padding: 0.25rem 0.75rem; border-radius: 99px; color: var(--paper); background: var(--ink); font-size: var(--small); font-weight: 600; font-variant-numeric: tabular-nums; }
 .looks__row { position: absolute; isolation: isolate; inset: 5.25rem 0 5rem; cursor: grab; touch-action: pan-y; user-select: none; }
 .looks__row:active { cursor: grabbing; }
-.figure { position: absolute; inset: 0 auto 0 50%; aspect-ratio: 4 / 5; background: var(--paper); translate: -50% 0;  opacity: 0; will-change: transform, opacity; }
+.figure { position: absolute; inset: 0 auto 0 50%; aspect-ratio: 4 / 5; translate: -50% 0;  opacity: 0; will-change: transform, opacity; }
 .figure > img { width: 100%; height: 100%; object-fit: cover; -webkit-user-drag: none; }
 .looks__fallback { display: flex; height: 100%; gap: 2rem; align-items: center; padding-inline: var(--gutter); overflow-x: auto; }
 .looks__fallback li { flex: 0 0 min(60vw, 18rem); text-align: center; }

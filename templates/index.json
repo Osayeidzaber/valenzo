@@ -39,13 +39,6 @@
             "art": "dragon-grey"
           }
         },
-        "winter-black": {
-          "type": "look",
-          "settings": {
-            "name": "Winter black",
-            "art": "winter-black"
-          }
-        },
         "dragon-white": {
           "type": "look",
           "settings": {
@@ -65,7 +58,6 @@
         "dragon-black",
         "winter-off-white",
         "dragon-grey",
-        "winter-black",
         "dragon-white",
         "winter-grey"
       ],
