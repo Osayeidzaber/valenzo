@@ -11,12 +11,12 @@ const read = (path) => readFile(join(root, path), 'utf8');
 const json = async (path) => JSON.parse(await read(path));
 let locale = await json('locales/en.default.json');
 
-const swatches = { Chocolate: ['chocolate', '#583324'], 'Baby pink': ['pink', '#efc0cd'], 'Off white': ['off-white', '#e9e5d9'], Black: ['black', '#1c1c1f'], Grey: ['grey', '#b2b4b8'] };
+const swatches = { White: ['white', '#f3f3f2'], Sand: ['sand', '#dccbb0'], Chocolate: ['chocolate', '#583324'], 'Baby pink': ['pink', '#efc0cd'], 'Off white': ['off-white', '#e9e5d9'], Black: ['black', '#1c1c1f'], Grey: ['grey', '#b2b4b8'] };
 let ids = 1000;
-function product(title, art, price, colours, description, sizes = ['M', 'L', 'XL']) {
+function product(title, art, type, price, colours, description, sizes = ['M', 'L', 'XL']) {
   const handle = title.toLowerCase().replace(/\W+/g, '-');
   const media = colours.map((name) => {
-    const src = art === 'look' ? `/assets/look-${swatches[name][0]}.webp` : `/preview/media/${art}-${swatches[name][0]}.webp`;
+    const src = `/preview/media/${art}-${swatches[name][0]}.webp`;
     return { id: ++ids, media_type: 'image', src, alt: `${title}, ${name}`, preview_image: { src, alt: `${title}, ${name}` } };
   });
   const simple = !sizes.length;
@@ -25,19 +25,22 @@ function product(title, art, price, colours, description, sizes = ['M', 'L', 'XL
     available: !(c === 1 && s === 2), inventory_management: 'shopify', inventory_policy: 'deny', inventory_quantity: s === 1 ? 3 : 40, quantity_rule: { min: 1, max: null, increment: 1 }, price, compare_at_price: null, featured_media: media[c],
   })));
   return {
-    id: ++ids, object_type: 'product', type: art === 'look' ? 'Set' : art === 'hoodie' ? 'Hoodie' : 'Pants', title, handle, url: `/products/${handle}`, price, price_min: price, available: true, description, media, variants,
+    id: ++ids, object_type: 'product', type, title, handle, url: `/products/${handle}`, price, price_min: price, available: true, description, media, variants,
     featured_image: media[0].preview_image, featured_media: media[0], has_only_default_variant: simple, selected_or_first_available_variant: variants[0],
     options_with_values: simple ? [] : [{ name: 'Colour', values: colours.map((name) => ({ name, swatch: { color: swatches[name][1] } })) }, { name: 'Size', values: sizes.map((name) => ({ name })) }],
   };
 }
-const all = Object.keys(swatches);
+const all = ['Chocolate', 'Baby pink', 'Off white', 'Black', 'Grey'];
+const sample = (text) => `<p>${text} Sample price for preview.</p>`;
 const products = [
-  product('Double Zipper Hoodie', 'hoodie', 165000, ['Black', 'Off white', 'Grey'], '<p>Boxy double zipper hoodie in 400 GSM fleece. Sample text and price for preview.</p>'),
-  product('Baggy Sweatpants', 'pants', 125000, ['Grey', 'Black', 'Off white'], '<p>Baggy, comfortable sweatpants. Sample text and price for preview.</p>'),
-  product('Winter Set', 'look', 265000, all, '<p>Zip hoodie and baggy pants, sold as one. Sample text and price for preview.</p>'),
-  product('Single Zip Hoodie', 'hoodie', 145000, ['Chocolate', 'Baby pink', 'Off white'], '<p>Single zip hoodie in 350 GSM fleece. Sample text and price for preview.</p>'),
-  product('Baggy Pants Pink', 'pants', 125000, ['Baby pink'], '<p>Sample one-variant product.</p>', []),
-  product('Baggy Pants Chocolate', 'pants', 125000, ['Chocolate'], '<p>Sample one-variant product.</p>', []),
+  product('Dragon Legacy Set', 'dragon', 'Set', 265000, ['Black', 'Grey', 'White'], sample('Boxy double zipper hoodie in 400 GSM fleece with baggy dragon print sweatpants.')),
+  product('Winter Set', 'set', 'Set', 265000, all, sample('Single zip hoodie in 350 GSM fleece with baggy, comfortable pants.')),
+  product('Premium Blank Hoodie', 'blank', 'Hoodie', 145000, ['Black', 'Baby pink', 'Chocolate', 'Sand', 'Grey', 'Off white'], sample('Oversized blank hoodie.')),
+  product('Flame Sweatpants', 'flame', 'Pants', 125000, ['White', 'Black'], sample('Baggy sweatpants with a flame print.')),
+  product('Boxy Fit Henley', 'henley', 'Top', 95000, ['Chocolate', 'Black', 'White'], sample('Long sleeve henley with a boxy fit.')),
+  product('Thorn Sweatpants', 'thorn', 'Pants', 125000, ['Black', 'White'], sample('Baggy sweatpants with a thorn print.')),
+  product('Script Sweatpants White', 'script', 'Pants', 125000, ['White'], sample('One-variant product.'), []),
+  product('Script Sweatpants Black', 'script', 'Pants', 125000, ['Black'], sample('One-variant product.'), []),
 ];
 const sort_options = [{ value: 'manual', name: 'Featured' }, { value: 'price-ascending', name: 'Price, low to high' }];
 const collection = { title: 'Winter collection', url: '/collections/all', products, products_count: products.length, filters: [{ label: 'Availability', type: 'list', active_values: [{ label: 'In stock', url_to_remove: '/collections/all' }], values: [{ label: 'In stock', param_name: 'filter.v.availability', value: '1', active: true, count: 6 }, { label: 'Out of stock', param_name: 'filter.v.availability', value: '0', count: 0 }] }, { label: 'Price', type: 'price_range', range_max: 265000, active_values: [], min_value: { param_name: 'filter.v.price.gte' }, max_value: { param_name: 'filter.v.price.lte' } }], sort_options, default_sort_by: 'manual' };
@@ -150,11 +153,11 @@ async function renderSection(id, config, globals, group) {
     return { id: key, type: entry.type, settings: withDefaults(schema.blocks.find(({ type }) => type === entry.type).settings, entry.settings) };
   });
   if (config.type === 'looks') blocks.forEach((entry) => {
-    entry.settings.product = products[2];
-    const pair = entry.settings.name === 'Black' || entry.settings.name === 'Grey' ? [products[0], products[1]] : [products[3], products[1]];
-    entry.settings.products = [...pair, products[2]].map((item) => ({ ...item, featured_image: (item.media.find(({ alt }) => alt.endsWith(entry.settings.name)) ?? item.media[0]).preview_image }));
+    const [line, ...colour] = entry.settings.name.toLowerCase().split(' ');
+    entry.settings.product = products[line === 'dragon' ? 0 : 1];
+    entry.settings.products = [products[2], entry.settings.product].map((item) => ({ ...item, featured_image: (item.media.find(({ alt }) => alt.toLowerCase().endsWith(`, ${colour.join(' ')}`)) ?? item.media[0]).preview_image }));
   });
-  if (config.type === 'instagram') all.concat(all.slice(0, 1)).forEach((name, i) => blocks.push({ id: `photo-${i}`, type: 'photo', settings: { image: { src: `/assets/look-${swatches[name][0]}.webp`, alt: '' }, likes: String(120 + i * 37) } }));
+  if (config.type === 'instagram') ['studio-3', 'dragon-black', 'studio-2', 'dragon-white', 'studio-4', 'studio-5'].forEach((name, i) => blocks.push({ id: `photo-${i}`, type: 'photo', settings: { image: { src: `/preview/media/${name}.webp`, alt: '' }, likes: String(120 + i * 37) } }));
   const section = { id, settings: withDefaults(schema.settings, config.settings), blocks };
   const html = await engine.parseAndRender(source, { globals, section }, { globals });
   return `<div id="shopify-section-${id}" class="shopify-section${group ? ` shopify-section-group-${group}` : ''}">${html}</div>`;

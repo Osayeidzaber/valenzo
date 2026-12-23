@@ -20,7 +20,7 @@
           {% else %}
             <li class="card">
               <a href="{{ item.url }}">
-                {% if item.image %}<div class="card__media card__media--photo">{{ item.image | image_url: width: 600 | image_tag: loading: 'lazy' }}</div>{% endif %}
+                {% if item.image %}<div class="card__media">{{ item.image | image_url: width: 600 | image_tag: loading: 'lazy' }}</div>{% endif %}
                 <div class="card__text"><h3>{{ item.title | escape }}</h3></div>
                 <p class="muted">{{ item.content | strip_html | truncatewords: 18 }}</p>
               </a>

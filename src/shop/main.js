@@ -6,13 +6,10 @@ import SearchDialog from './SearchDialog.vue';
 import { add, cart } from './cart.js';
 import { startQuickAdd } from './quickAdd.js';
 import { startRails } from './rail.js';
-import { startTiles } from './tiles.js';
 import { startUi } from './ui.js';
 
-startTiles();
-
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const lenis = new Lenis({ lerp: 0.09, autoRaf: true, anchors: true });
+  const lenis = new Lenis({ lerp: 0.12, autoRaf: true, anchors: true });
   // Any open dialog (gate, cart, photo or filters) owns the scroll.
   const sync = () => (document.querySelector('dialog[open], html[data-locked], .sheet[data-state="open"]') ? lenis.stop() : lenis.start());
   new MutationObserver(sync).observe(document.documentElement, { subtree: true, childList: true, attributeFilter: ['open', 'data-locked', 'data-state'] });

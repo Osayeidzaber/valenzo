@@ -1,12 +1,10 @@
 <dialog class="gate" id="gate" aria-label="{{ shop.name | escape }}" data-lenis-prevent>
-  <div class="gate__scene" data-stage="gate" aria-hidden="true"></div>
   <form class="gate__copy" method="dialog">
-    <div class="gate__fallback">{% render 'wordmark' %}</div>
+    <div class="gate__mark">{% render 'wordmark' %}</div>
     <p>{{ section.settings.label | escape }}</p>
     <button class="button button--light" autofocus>{{ section.settings.button | escape }}</button>
   </form>
   <small class="gate__legal">&copy; {{ 'now' | date: '%Y' }}, {{ shop.name | escape }}</small>
-  <div class="gate__flash" aria-hidden="true">{% render 'wordmark' %}</div>
 </dialog>
 {% unless request.design_mode %}
   <script>
@@ -26,13 +24,7 @@
         event.preventDefault();
         if (leaving) return;
         leaving = true;
-        gate.classList.add('is-leaving');
-        await gate.querySelector('.gate__flash svg').animate([{ opacity: 0 }, { opacity: 1, offset: 0.25 }, { opacity: 1, offset: 0.8 }, { opacity: 0 }], {
-          duration: 1100,
-          easing: 'ease-in-out',
-          fill: 'both',
-        }).finished;
-        document.documentElement.classList.add('is-covered');
+        await gate.animate({ opacity: 0 }, { duration: 600, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' }).finished;
         gate.close();
       };
       gate.querySelector('form').addEventListener('submit', leave);

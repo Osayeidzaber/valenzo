@@ -8,7 +8,7 @@
           {% if block.settings.image %}
             {{ block.settings.image | image_url: width: 700 | image_tag: loading: 'lazy' }}
           {% else %}
-            <img src="{{ file | asset_url }}" alt="" width="800" height="1220" loading="lazy">
+            <img src="{{ file | asset_url }}" alt="" width="620" height="1100" loading="lazy">
           {% endif %}
           {{ block.settings.name | escape }}
         </li>
@@ -55,7 +55,7 @@
 <script src="{{ 'stage.js' | asset_url }}" type="module"></script>
 {% schema %}
 {
-  "name": "3D looks",
+  "name": "Looks",
   "settings": [
     {
       "type": "text",
@@ -84,29 +84,14 @@
         {
           "type": "select",
           "id": "art",
-          "label": "Drawn set to use until there is a photo",
-          "default": "black",
+          "label": "Campaign photo to use until you add one",
+          "default": "dragon-black",
           "options": [
-            {
-              "value": "black",
-              "label": "Black"
-            },
-            {
-              "value": "chocolate",
-              "label": "Chocolate"
-            },
-            {
-              "value": "grey",
-              "label": "Grey"
-            },
-            {
-              "value": "off-white",
-              "label": "Off white"
-            },
-            {
-              "value": "pink",
-              "label": "Baby pink"
-            }
+            { "value": "dragon-black", "label": "Dragon, black" },
+            { "value": "dragon-grey", "label": "Dragon, grey" },
+            { "value": "dragon-white", "label": "Dragon, white" },
+            { "value": "winter-off-white", "label": "Winter, off white" },
+            { "value": "winter-grey", "label": "Winter, grey" }
           ]
         },
         {
@@ -191,7 +176,7 @@
   ],
   "presets": [
     {
-      "name": "3D looks",
+      "name": "Looks",
       "blocks": [
         {
           "type": "look"

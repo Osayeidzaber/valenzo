@@ -7,12 +7,10 @@
         | image_tag: class: 'hero__image', sizes: '100vw', widths: '750, 1100, 1600, 2200, 2800', loading: 'eager', fetchpriority: 'high'
       }}
     {% else %}
-      {% assign colours = 'off-white,chocolate,black,grey,pink' | split: ',' %}
-      <div class="hero__lineup" aria-hidden="true">
-        {% for colour in colours %}
-          {% assign file = 'look-' | append: colour | append: '.webp' %}
-          <img src="{{ file | asset_url }}" alt="" width="800" height="1220">
-        {% endfor %}
+      <div class="hero__trio">
+        <img src="{{ 'hero-grey.webp' | asset_url }}" alt="" width="660" height="1080">
+        <img src="{{ 'hero-black.webp' | asset_url }}" alt="" width="660" height="1080" fetchpriority="high">
+        <img src="{{ 'hero-white.webp' | asset_url }}" alt="" width="660" height="1080">
       </div>
     {% endif %}
   </div>
@@ -28,9 +26,9 @@
 {
   "name": "Hero",
   "settings": [
-    { "type": "image_picker", "id": "image", "label": "Photo", "info": "Wide photo, 2800px or larger. The drawn line-up shows until you add one." },
+    { "type": "image_picker", "id": "image", "label": "Photo", "info": "Wide photo, 2800px or larger. Three campaign photos show until you add one." },
     { "type": "text", "id": "eyebrow", "label": "Small text" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Winter set" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Dragon Legacy" },
     { "type": "text", "id": "button", "label": "Button", "default": "Shop the set" },
     { "type": "url", "id": "link", "label": "Button link" }
   ],

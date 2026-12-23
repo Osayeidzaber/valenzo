@@ -11,55 +11,55 @@
       "type": "hero",
       "settings": {
         "eyebrow": "",
-        "heading": "Winter set",
+        "heading": "Dragon Legacy",
         "button": "Shop the set"
       }
     },
     "looks": {
       "type": "looks",
       "blocks": {
-        "chocolate": {
+        "dragon-black": {
           "type": "look",
           "settings": {
-            "name": "Chocolate",
-            "art": "chocolate"
+            "name": "Dragon black",
+            "art": "dragon-black"
           }
         },
-        "pink": {
+        "winter-off-white": {
           "type": "look",
           "settings": {
-            "name": "Baby pink",
-            "art": "pink"
+            "name": "Winter off white",
+            "art": "winter-off-white"
           }
         },
-        "black": {
+        "dragon-grey": {
           "type": "look",
           "settings": {
-            "name": "Black",
-            "art": "black"
+            "name": "Dragon grey",
+            "art": "dragon-grey"
           }
         },
-        "off-white": {
+        "winter-grey": {
           "type": "look",
           "settings": {
-            "name": "Off white",
-            "art": "off-white"
+            "name": "Winter grey",
+            "art": "winter-grey"
           }
         },
-        "grey": {
+        "dragon-white": {
           "type": "look",
           "settings": {
-            "name": "Grey",
-            "art": "grey"
+            "name": "Dragon white",
+            "art": "dragon-white"
           }
         }
       },
       "block_order": [
-        "chocolate",
-        "pink",
-        "black",
-        "off-white",
-        "grey"
+        "dragon-black",
+        "winter-off-white",
+        "dragon-grey",
+        "winter-grey",
+        "dragon-white"
       ],
       "settings": {
         "heading": "New Collection"
