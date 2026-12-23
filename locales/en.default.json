@@ -1,0 +1,136 @@
+{
+  "general": {
+    "skip": "Skip to content",
+    "menu": "Menu",
+    "footer": "Footer",
+    "account": "Account",
+    "close": "Close",
+    "page": "Page {{ page }}",
+    "page_of": "Page {{ page }} of {{ pages }}",
+    "pagination": "Pages",
+    "previous": "Previous",
+    "next": "Next",
+    "policies": "Policies",
+    "country": "Country",
+    "language": "Language"
+  },
+  "product": {
+    "add": "Add to cart",
+    "sold_out": "Sold out",
+    "unavailable": "Unavailable",
+    "quantity": "Quantity",
+    "options": "Options",
+    "from": "From {{ price }}",
+    "show_media": "Show picture {{ number }}",
+    "adding": "Adding",
+    "low_stock": {
+      "one": "Only {{ count }} left",
+      "other": "Only {{ count }} left"
+    },
+    "quick_add": "Quick add {{ title }}",
+    "details": "View full details",
+    "share": "Share",
+    "copied": "Link copied",
+    "copy_failed": "The link could not be copied.",
+    "size_guide": "Size guide",
+    "photo": "Product photo",
+    "full_screen": "Open photo full screen"
+  },
+  "cart": {
+    "title": "Cart",
+    "empty": "Your cart is empty.",
+    "browse": "Browse the collection",
+    "subtotal": "Subtotal",
+    "taxes": "Delivery is calculated at checkout.",
+    "checkout": "Check out",
+    "update": "Update cart",
+    "note": "Order note",
+    "remove": "Remove",
+    "increase": "Add one",
+    "decrease": "Remove one",
+    "error": "That did not go through. Check your connection and try again.",
+    "view": "View cart",
+    "retry": "Try again",
+    "note_saved": "Note saved"
+  },
+  "collection": {
+    "all": "Collections",
+    "view_all": "View all",
+    "count": {
+      "one": "{{ count }} piece",
+      "other": "{{ count }} pieces"
+    },
+    "sort": "Sort",
+    "apply": "Apply",
+    "empty": "Nothing matches those filters.",
+    "clear": "Clear filters",
+    "price_from": "From",
+    "price_to": "To",
+    "remove_filter": "Remove {{ name }}",
+    "see_all": {
+      "one": "See {{ count }} product",
+      "other": "See all {{ count }} products"
+    },
+    "show_results": "Show results",
+    "filter_sort": "Filter and sort"
+  },
+  "looks": {
+    "previous": "Previous look",
+    "next": "Next look",
+    "shop": "Shop the look",
+    "in_look": "In this look"
+  },
+  "search": {
+    "title": "Search",
+    "placeholder": "Hoodie, pants, colour",
+    "submit": "Search",
+    "results": {
+      "one": "{{ count }} result for “{{ terms }}”",
+      "other": "{{ count }} results for “{{ terms }}”"
+    },
+    "none": "Nothing found for “{{ terms }}”.",
+    "all": "See all results"
+  },
+  "newsletter": {
+    "email": "Email address",
+    "submit": "Sign up",
+    "success": "You are on the list."
+  },
+  "contact": {
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone",
+    "message": "Message",
+    "submit": "Send message",
+    "success": "Message sent. We will reply by email."
+  },
+  "not_found": {
+    "title": "Page not found",
+    "text": "This page has moved or no longer exists."
+  },
+  "password": {
+    "label": "Store password",
+    "submit": "Enter"
+  },
+  "gift_card": {
+    "add_to_apple_wallet": "Add to Apple Wallet",
+    "card": "Gift card",
+    "expired": "This gift card has expired",
+    "expires_on": "Expires on {{ expires_on }}",
+    "use_at_checkout": "Use this gift card at checkout"
+  },
+  "instagram": {
+    "follow": "Follow us",
+    "open": "Open on Instagram"
+  },
+  "blog": {
+    "article_comments": "Comments",
+    "article_metadata_html": "{{ date }} by {{ author }}",
+    "comment_form_body": "Comment",
+    "comment_form_email": "Email",
+    "comment_form_name": "Name",
+    "comment_form_submit": "Post",
+    "comment_form_title": "Add a comment",
+    "comment_posted": "Comment sent."
+  }
+}

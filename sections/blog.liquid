@@ -1,0 +1,18 @@
+{% paginate blog.articles by 12 %}
+  <div class="section">
+    <div class="section__head"><h1>{{ blog.title | escape }}</h1></div>
+    <ul class="grid">
+      {% for article in blog.articles %}
+        <li class="card">
+          {% if article.image %}<a href="{{ article.url }}">{{ article.image | image_url: width: 900 | image_tag: loading: 'lazy', sizes: '33vw' }}</a>{% endif %}
+          <h2 class="card__title"><a href="{{ article.url }}">{{ article.title | escape }}</a></h2>
+          <span class="muted">{{ article.published_at | time_tag: format: 'date' }}</span>
+        </li>
+      {% endfor %}
+    </ul>
+    {% render 'pagination', paginate: paginate %}
+  </div>
+{% endpaginate %}
+{% schema %}
+{ "name": "Blog" }
+{% endschema %}

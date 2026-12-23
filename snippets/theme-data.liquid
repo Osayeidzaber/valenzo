@@ -1,0 +1,52 @@
+{% doc %}
+  Shop routes, money format and translated strings for the storefront scripts.
+
+  @example
+  {% render 'theme-data' %}
+{% enddoc %}
+<script>
+  try {
+    if (sessionStorage.getItem('valenzo:tiles')) document.documentElement.classList.add('is-covered');
+  } catch {}
+  window.theme = {
+    moneyFormat: {{ shop.money_format | strip_html | json }},
+    routes: {
+      cart: {{ routes.cart_url | json }},
+      all: {{ routes.all_products_collection_url | json }},
+      search: {{ routes.search_url | json }},
+      suggest: {{ routes.predictive_search_url | json }}
+    },
+    strings: {
+      cart: {{ 'cart.title' | t | json }},
+      close: {{ 'general.close' | t | json }},
+      empty: {{ 'cart.empty' | t | json }},
+      browse: {{ 'cart.browse' | t | json }},
+      subtotal: {{ 'cart.subtotal' | t | json }},
+      taxes: {{ 'cart.taxes' | t | json }},
+      checkout: {{ 'cart.checkout' | t | json }},
+      viewCart: {{ 'cart.view' | t | json }},
+      note: {{ 'cart.note' | t | json }},
+      remove: {{ 'cart.remove' | t | json }},
+      increase: {{ 'cart.increase' | t | json }},
+      decrease: {{ 'cart.decrease' | t | json }},
+      error: {{ 'cart.error' | t | json }},
+      retry: {{ 'cart.retry' | t | json }},
+      quantity: {{ 'product.quantity' | t | json }},
+      add: {{ 'product.add' | t | json }},
+      adding: {{ 'product.adding' | t | json }},
+      soldOut: {{ 'product.sold_out' | t | json }},
+      unavailable: {{ 'product.unavailable' | t | json }},
+      copyFailed: {{ 'product.copy_failed' | t | json }},
+      sizeGuide: {{ 'product.size_guide' | t | json }},
+      photo: {{ 'product.photo' | t | json }},
+      noteSaved: {{ 'cart.note_saved' | t | json }},
+      showResults: {{ 'collection.show_results' | t | json }},
+      share: {{ 'product.share' | t | json }},
+      copied: {{ 'product.copied' | t | json }},
+      search: {{ 'search.title' | t | json }},
+      searchPlaceholder: {{ 'search.placeholder' | t | json }},
+      noResults: {{ 'search.none' | t: terms: '%terms%' | json }},
+      allResults: {{ 'search.all' | t | json }}
+    }
+  };
+</script>

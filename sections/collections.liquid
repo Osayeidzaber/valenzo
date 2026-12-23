@@ -1,0 +1,14 @@
+<div class="section">
+  <div class="section__head"><h1>{{ 'collection.all' | t }}</h1></div>
+  {% paginate collections by 24 %}
+    <ul class="index-list">
+      {% for collection in collections %}
+        <li><a href="{{ collection.url }}">{{ collection.title | escape }} <span class="muted">{{ collection.products_count }}</span></a></li>
+      {% endfor %}
+    </ul>
+    {% render 'pagination', paginate: paginate %}
+  {% endpaginate %}
+</div>
+{% schema %}
+{ "name": "Collection list" }
+{% endschema %}

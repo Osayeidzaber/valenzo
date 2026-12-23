@@ -1,0 +1,100 @@
+{
+  "sections": {
+    "gate": {
+      "type": "gate",
+      "settings": {
+        "label": "Winter collection",
+        "button": "Enter"
+      }
+    },
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Winter set",
+        "button": "Shop the set"
+      }
+    },
+    "looks": {
+      "type": "looks",
+      "blocks": {
+        "chocolate": {
+          "type": "look",
+          "settings": {
+            "name": "Chocolate",
+            "art": "chocolate"
+          }
+        },
+        "pink": {
+          "type": "look",
+          "settings": {
+            "name": "Baby pink",
+            "art": "pink"
+          }
+        },
+        "black": {
+          "type": "look",
+          "settings": {
+            "name": "Black",
+            "art": "black"
+          }
+        },
+        "off-white": {
+          "type": "look",
+          "settings": {
+            "name": "Off white",
+            "art": "off-white"
+          }
+        },
+        "grey": {
+          "type": "look",
+          "settings": {
+            "name": "Grey",
+            "art": "grey"
+          }
+        }
+      },
+      "block_order": [
+        "chocolate",
+        "pink",
+        "black",
+        "off-white",
+        "grey"
+      ],
+      "settings": {
+        "heading": "New Collection"
+      }
+    },
+    "products": {
+      "type": "product-grid",
+      "settings": {
+        "heading": "Featured",
+        "collection": "all",
+        "limit": 9
+      }
+    },
+    "instagram": {
+      "type": "instagram",
+      "settings": {
+        "heading": "@valenzo.bd",
+        "text": "Follow for new drops and daily fits"
+      }
+    },
+    "all_products": {
+      "type": "all-products",
+      "settings": {
+        "heading": "All products",
+        "collection": "all",
+        "limit": 12
+      }
+    }
+  },
+  "order": [
+    "gate",
+    "hero",
+    "looks",
+    "products",
+    "all_products",
+    "instagram"
+  ]
+}

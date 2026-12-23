@@ -1,0 +1,83 @@
+<header class="header full-width">
+  <div class="header__left">
+    <details class="header__menu header__burger">
+      <summary aria-label="{{ 'general.menu' | t }}">{% render 'icon', name: 'menu' %}</summary>
+      <div class="menu" data-lenis-prevent>
+        <nav class="menu__links" aria-label="{{ 'general.menu' | t }}">
+          {% for link in section.settings.menu.links %}
+            <div>
+              <a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+              {% for child in link.links %}
+                <a class="menu__child" href="{{ child.url }}"{% if child.current %} aria-current="page"{% endif %}>{{ child.title | escape }}</a>
+              {% endfor %}
+            </div>
+          {% endfor %}
+        </nav>
+        <div class="menu__foot">
+          {% if shop.customer_accounts_enabled %}<a href="{{ routes.account_url }}">{% render 'icon', name: 'account' %} {{ 'general.account' | t }}</a>{% endif %}
+          {% if settings.instagram_url != blank %}<a href="{{ settings.instagram_url }}" rel="noopener">{% render 'icon', name: 'instagram' %} Instagram</a>{% endif %}
+        </div>
+      </div>
+    </details>
+    <nav class="header__nav" aria-label="{{ 'general.menu' | t }}">
+      {% for link in section.settings.menu.links %}
+        {% if link.links.size > 0 %}
+          <details class="header__menu" name="header-menu">
+            <summary{% if link.active or link.child_active %} class="is-active"{% endif %}>{{ link.title | escape }} {% render 'icon', name: 'chevron' %}</summary>
+            <div class="menu" data-lenis-prevent>
+              <div class="menu__links">
+                <div>
+                  <a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ 'collection.view_all' | t }}</a>
+                  {% for child in link.links %}
+                    <a href="{{ child.url }}"{% if child.current %} aria-current="page"{% endif %}>{{ child.title | escape }}</a>
+                  {% endfor %}
+                </div>
+              </div>
+              {% if section.settings.collection.products.size > 0 %}
+                <ul class="menu__products">
+                  {% for product in section.settings.collection.products limit: 3 %}
+                    {% render 'product-card', product: product %}
+                  {% endfor %}
+                </ul>
+              {% endif %}
+            </div>
+          </details>
+        {% else %}
+          <a href="{{ link.url }}"{% if link.current %} class="is-active" aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+        {% endif %}
+      {% endfor %}
+    </nav>
+  </div>
+  <a class="header__logo" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }}">
+    {% if settings.logo %}
+      {{ settings.logo | image_url: width: 320 | image_tag: alt: '', loading: 'eager' }}
+    {% else %}
+      {% render 'wordmark' %}
+    {% endif %}
+  </a>
+  <div class="header__tools">
+    <a href="{{ routes.search_url }}" data-search-open aria-label="{{ 'search.title' | t }}">{% render 'icon', name: 'search' %}</a>
+    {% if shop.customer_accounts_enabled %}
+      <div class="header__account">
+        <shopify-account menu="{{ section.settings.customer_account_menu }}">
+          <a href="{{ routes.account_url }}" aria-label="{{ 'general.account' | t }}">{% render 'icon', name: 'account' %}</a>
+        </shopify-account>
+      </div>
+    {% endif %}
+    <a href="{{ routes.cart_url }}" aria-label="{{ 'cart.title' | t }}" data-cart-open>
+      {% render 'icon', name: 'bag' %}
+      <span class="count" data-cart-count{% if cart.item_count == 0 %} hidden{% endif %}>{{ cart.item_count }}</span>
+    </a>
+  </div>
+</header>
+{% schema %}
+{
+  "name": "t:general.header",
+  "enabled_on": { "groups": ["header"] },
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "t:labels.menu", "default": "main-menu", "info": "A link with sub-links opens a panel on large screens." },
+    { "type": "collection", "id": "collection", "label": "Products shown in the panel" },
+    { "type": "link_list", "id": "customer_account_menu", "label": "t:labels.customer_account_menu", "default": "customer-account-main-menu" }
+  ]
+}
+{% endschema %}

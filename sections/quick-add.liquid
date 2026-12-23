@@ -1,0 +1,14 @@
+<div class="drawer__panel">
+  <header class="drawer__head">
+    <h2><a href="{{ product.url }}">{{ product.title | escape }}</a></h2>
+    <button type="button" class="link" data-close>{{ 'general.close' | t }}</button>
+  </header>
+  {% render 'buy-form', product: product, low_stock: 5, quick: true %}
+  <a class="link quick__more" href="{{ product.url }}">{{ 'product.details' | t }}</a>
+</div>
+{% schema %}
+{
+  "name": "Quick add",
+  "enabled_on": { "templates": ["product"] }
+}
+{% endschema %}

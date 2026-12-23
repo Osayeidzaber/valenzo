@@ -1,0 +1,30 @@
+{% paginate collection.products by section.settings.per_page %}
+  <div class="section">
+    <div class="section__head">
+      <h1>{{ collection.title | escape }}</h1>
+      <span class="muted">{{ 'collection.count' | t: count: collection.products_count }}</span>
+    </div>
+    {% if collection.description != blank %}<div class="rte">{{ collection.description }}</div>{% endif %}
+
+    {% render 'filters', results: collection, clear_url: collection.url %}
+
+    {% if collection.products.size > 0 %}
+      <ul class="grid">
+        {% for product in collection.products %}
+          {% render 'product-card', product: product %}
+        {% endfor %}
+      </ul>
+      {% render 'pagination', paginate: paginate %}
+    {% else %}
+      <p class="empty">{{ 'collection.empty' | t }} <a class="link" href="{{ collection.url }}">{{ 'collection.clear' | t }}</a></p>
+    {% endif %}
+  </div>
+{% endpaginate %}
+{% schema %}
+{
+  "name": "t:general.collection",
+  "settings": [
+    { "type": "range", "id": "per_page", "label": "Products per page", "min": 6, "max": 48, "step": 3, "default": 24 }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,37 @@
+<div class="section">
+  <h1>{{ 'search.title' | t }}</h1>
+  <form class="field-row" action="{{ routes.search_url }}" role="search">
+    <label class="visually-hidden" for="search">{{ 'search.title' | t }}</label>
+    <input id="search" type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'search.placeholder' | t }}">
+    <input type="hidden" name="options[prefix]" value="last">
+    <button class="button">{{ 'search.submit' | t }}</button>
+  </form>
+  {% if search.performed %}
+    {% paginate search.results by 24 %}
+      <p class="muted" role="status">{{ 'search.results' | t: count: search.results_count, terms: search.terms }}</p>
+      {% if search.filters.size > 0 %}
+        {% assign clear_url = routes.search_url | append: '?q=' | append: search.terms %}
+        {% render 'filters', results: search, clear_url: clear_url, terms: search.terms %}
+      {% endif %}
+      <ul class="grid">
+        {% for item in search.results %}
+          {% if item.object_type == 'product' %}
+            {% render 'product-card', product: item %}
+          {% else %}
+            <li class="card">
+              <a href="{{ item.url }}">
+                {% if item.image %}<div class="card__media card__media--photo">{{ item.image | image_url: width: 600 | image_tag: loading: 'lazy' }}</div>{% endif %}
+                <div class="card__text"><h3>{{ item.title | escape }}</h3></div>
+                <p class="muted">{{ item.content | strip_html | truncatewords: 18 }}</p>
+              </a>
+            </li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+      {% render 'pagination', paginate: paginate %}
+    {% endpaginate %}
+  {% endif %}
+</div>
+{% schema %}
+{ "name": "Search" }
+{% endschema %}

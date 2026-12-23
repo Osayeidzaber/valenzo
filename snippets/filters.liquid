@@ -1,0 +1,71 @@
+{% doc %}
+  Filters, sorting and active filter chips for a collection or search results.
+
+  @param {object} results - The collection or search object
+  @param {string} clear_url - Where the clear link goes
+  @param {string} [terms] - The search terms to keep
+
+  @example
+  {% render 'filters', results: collection, clear_url: collection.url %}
+{% enddoc %}
+{% assign active = 0 %}
+{% for filter in results.filters %}
+  {% assign active = active | plus: filter.active_values.size %}
+{% endfor %}
+<button type="button" class="button filters__open" data-ui="filters" data-title="{{ 'collection.filter_sort' | t }}">{{ 'collection.filter_sort' | t }}{% if active > 0 %} ({{ active }}){% endif %}</button>
+<form class="filters" id="filters" data-autosubmit>
+  {% if terms %}
+    <input type="hidden" name="q" value="{{ terms | escape }}">
+    <input type="hidden" name="type" value="product">
+  {% endif %}
+  {% for filter in results.filters %}
+    <details>
+      <summary>{{ filter.label | escape }}{% if filter.active_values.size > 0 %} ({{ filter.active_values.size }}){% endif %} {% render 'icon', name: 'chevron' %}</summary>
+      <div class="filters__panel">
+        {% if filter.type == 'price_range' %}
+          {% assign highest = filter.range_max | divided_by: 100.0 | ceil %}
+          <label>{{ 'collection.price_from' | t }}
+            <input type="number" name="{{ filter.min_value.param_name }}" min="0" max="{{ highest }}" placeholder="0"{% if filter.min_value.value %} value="{{ filter.min_value.value | divided_by: 100.0 }}"{% endif %}>
+          </label>
+          <label>{{ 'collection.price_to' | t }}
+            <input type="number" name="{{ filter.max_value.param_name }}" min="0" max="{{ highest }}" placeholder="{{ highest }}"{% if filter.max_value.value %} value="{{ filter.max_value.value | divided_by: 100.0 }}"{% endif %}>
+          </label>
+        {% else %}
+          {% for value in filter.values %}
+            <label>
+              <input type="checkbox" name="{{ value.param_name }}" value="{{ value.value | escape }}"{% if value.active %} checked{% endif %}{% if value.count == 0 and value.active == false %} disabled{% endif %}>
+              {% if value.swatch.color %}<i class="filters__swatch" style="background: {{ value.swatch.color }}"></i>{% endif %}
+              {{ value.label | escape }} <span class="muted">{{ value.count }}</span>
+            </label>
+          {% endfor %}
+        {% endif %}
+      </div>
+    </details>
+  {% endfor %}
+  <label class="filters__sort">
+    {{ 'collection.sort' | t }}
+    <select name="sort_by">
+      {% assign sort_by = results.sort_by | default: results.default_sort_by %}
+      {% for option in results.sort_options %}
+        <option value="{{ option.value }}"{% if option.value == sort_by %} selected{% endif %}>{{ option.name | escape }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <noscript><button class="button">{{ 'collection.apply' | t }}</button></noscript>
+</form>
+{% capture chips %}
+  {%- for filter in results.filters -%}
+    {%- if filter.type == 'price_range' -%}
+      {%- if filter.min_value.value or filter.max_value.value -%}
+        <a class="chip" href="{{ filter.url_to_remove }}" aria-label="{{ 'collection.remove_filter' | t: name: filter.label }}">{{ filter.min_value.value | default: 0 | money }} – {{ filter.max_value.value | default: filter.range_max | money }} <span aria-hidden="true">×</span></a>
+      {%- endif -%}
+    {%- else -%}
+      {%- for value in filter.active_values -%}
+        <a class="chip" href="{{ value.url_to_remove }}" aria-label="{{ 'collection.remove_filter' | t: name: value.label }}">{{ value.label | escape }} <span aria-hidden="true">×</span></a>
+      {%- endfor -%}
+    {%- endif -%}
+  {%- endfor -%}
+{% endcapture %}
+{% if chips != blank %}
+  <div class="chips">{{ chips }} <a class="link" href="{{ clear_url }}">{{ 'collection.clear' | t }}</a></div>
+{% endif %}

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    {% render 'css-variables' %}
+    {% unless settings.type_primary_font.system? %}
+      <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
+      {{ settings.type_primary_font | font_url | preload_tag: as: 'font', crossorigin: 'anonymous' }}
+    {% endunless %}
+    {{ 'critical.css' | asset_url | stylesheet_tag: preload: true }}
+    {{ 'theme.css' | asset_url | stylesheet_tag: preload: true }}
+    {% render 'meta-tags' %}
+    {% render 'theme-data' %}
+    {{ content_for_header }}
+    <script src="{{ 'shop.js' | asset_url }}" type="module"></script>
+  </head>
+  <body class="template-{{ template.name | handle }}">
+    <a class="skip" href="#main">{{ 'general.skip' | t }}</a>
+    {% sections 'header-group' %}
+    <main id="main" tabindex="-1">{{ content_for_layout }}</main>
+    {% sections 'footer-group' %}
+    <div id="cart-drawer"></div>
+    <div id="search-dialog"></div>
+    <dialog class="drawer" id="quick-add" aria-label="{{ 'product.options' | t }}" data-lenis-prevent></dialog>
+  </body>
+</html>

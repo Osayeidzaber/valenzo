@@ -1,0 +1,37 @@
+{% doc %}
+  Product card: tall tile that slides to the second picture on hover, with name and price on one line.
+
+  @param {product} product - The product to show
+  @param {string} [sizes] - How wide the picture is shown, for picking the file size
+
+  @example
+  {% render 'product-card', product: product %}
+{% enddoc %}
+{% assign sizes = sizes | default: '(min-width: 990px) 25vw, 50vw' %}
+{% assign second = product.media[1].preview_image %}
+<li class="card">
+  <a href="{{ product.url }}">
+    <div class="card__media{% if second %} card__media--pair{% endif %}">
+      {% if product.featured_image %}
+        {{
+          product.featured_image
+          | image_url: width: 1600
+          | image_tag: sizes: sizes, widths: '300, 450, 600, 900, 1200, 1600', loading: 'lazy', alt: product.featured_image.alt
+        }}
+        {% if second %}
+          {{ second | image_url: width: 1600 | image_tag: sizes: sizes, widths: '300, 450, 600, 900, 1200, 1600', loading: 'lazy', alt: '' }}
+        {% endif %}
+      {% else %}
+        {{ 'product-1' | placeholder_svg_tag: 'placeholder' }}
+      {% endif %}
+      {% unless product.available %}<span class="card__badge">{{ 'product.sold_out' | t }}</span>{% endunless %}
+    </div>
+    <div class="card__text">
+      <h3>{{ product.title | escape }}</h3>
+      {% render 'price', product: product %}
+    </div>
+  </a>
+  {% if product.available %}
+    <button type="button" class="plus" data-quick-add="{{ product.url }}" aria-label="{{ 'product.quick_add' | t: title: product.title | escape }}"></button>
+  {% endif %}
+</li>

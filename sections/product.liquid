@@ -1,0 +1,94 @@
+{% assign current = product.selected_or_first_available_variant %}
+{% assign first_media = current.featured_media | default: product.featured_media %}
+<div class="product">
+  <div class="product__media">
+    <div class="product__stage">
+      {% for media in product.media %}
+        <div class="product__item" data-media="{{ media.id }}"{% unless media.id == first_media.id %} hidden{% endunless %}>
+          {% if media.media_type == 'image' %}
+            {% if media.id == first_media.id %}{% assign loading = 'eager' %}{% else %}{% assign loading = 'lazy' %}{% endif %}
+            {{
+              media.preview_image
+              | image_url: width: 1600
+              | image_tag: sizes: '(min-width: 990px) 55vw, 100vw', widths: '600, 900, 1200, 1600', loading: loading, alt: media.alt
+            }}
+            <button type="button" class="product__zoom" data-ui="photo" aria-label="{{ 'product.full_screen' | t }}"></button>
+          {% elsif media.media_type == 'model' %}
+            {{ media | model_viewer_tag: image_size: '1600x', reveal: 'interaction', toggleable: true }}
+          {% else %}
+            {{ media | media_tag: image_size: '1600x' }}
+          {% endif %}
+        </div>
+      {% else %}
+        {{ 'product-1' | placeholder_svg_tag: 'placeholder' }}
+      {% endfor %}
+    </div>
+    {% if product.media.size > 1 %}
+      <div class="product__thumbs">
+        {% for media in product.media %}
+          <button type="button" data-thumb="{{ media.id }}" aria-current="{% if media.id == first_media.id %}true{% else %}false{% endif %}" aria-label="{{ 'product.show_media' | t: number: forloop.index }}">
+            {{ media.preview_image | image_url: width: 160 | image_tag: alt: '', loading: 'lazy' }}
+          </button>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+
+  <h1 class="product__title">{{ product.title | escape }}</h1>
+
+  <div class="product__buy">
+    {% render 'buy-form', product: product, low_stock: section.settings.low_stock, show_dynamic: section.settings.show_dynamic_checkout %}
+    {% assign size_guide = section.settings.size_guide.content | default: section.settings.size_guide_text %}
+    {% if size_guide != blank %}
+      <div class="guide" data-size-guide="{{ section.settings.size_option | escape }}">
+        <div class="rte" data-guide-content>{{ size_guide }}</div>
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="product__details">
+    {% if product.description != blank %}
+      <div class="rte">{{ product.description }}</div>
+    {% endif %}
+
+    {% for block in section.blocks %}
+      {% if block.type == '@app' %}
+        {% render block %}
+      {% else %}
+        <details class="accordion" {{ block.shopify_attributes }}>
+          <summary>{{ block.settings.heading | escape }}</summary>
+          <div class="rte">
+            {{ block.settings.text }}
+            {{ block.settings.page.content }}
+          </div>
+        </details>
+      {% endif %}
+    {% endfor %}
+  </div>
+</div>
+{% schema %}
+{
+  "name": "t:general.product",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "checkbox", "id": "show_dynamic_checkout", "label": "Show the buy it now button", "default": true },
+    { "type": "range", "id": "low_stock", "label": "Say how many are left at", "min": 0, "max": 20, "step": 1, "default": 5, "info": "0 turns it off. Needs Shopify to track the stock." },
+    { "type": "header", "content": "Size guide", "info": "The button shows once there is a page or text." },
+    { "type": "page", "id": "size_guide", "label": "Page", "info": "Put your size table on a page." },
+    { "type": "richtext", "id": "size_guide_text", "label": "Or short text" },
+    { "type": "text", "id": "size_option", "label": "Show it beside this option", "default": "Size" }
+  ],
+  "blocks": [
+    { "type": "@app" },
+    {
+      "type": "accordion",
+      "name": "Accordion",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Delivery" },
+        { "type": "richtext", "id": "text", "label": "Text" },
+        { "type": "page", "id": "page", "label": "Page content", "info": "Use a page for a size chart." }
+      ]
+    }
+  ]
+}
+{% endschema %}

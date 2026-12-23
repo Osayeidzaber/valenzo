@@ -1,0 +1,30 @@
+{
+  "sections": {
+    "main": {
+      "type": "product",
+      "blocks": {
+        "delivery": {
+          "type": "accordion",
+          "settings": {
+            "heading": "Delivery",
+            "text": "<p>Nationwide delivery across Bangladesh.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "delivery"
+      ],
+      "settings": {}
+    },
+    "related": {
+      "type": "related-products",
+      "settings": {
+        "heading": "More from the drop"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "related"
+  ]
+}

@@ -1,0 +1,46 @@
+<div class="section">
+  <div class="section__head"><h1>{{ 'cart.title' | t }}</h1></div>
+  {% if cart.item_count == 0 %}
+    <p class="empty">{{ 'cart.empty' | t }} <a class="button" href="{{ routes.all_products_collection_url }}">{{ 'cart.browse' | t }}</a></p>
+  {% else %}
+    <form class="cart" action="{{ routes.cart_url }}" method="post">
+      <ul>
+        {% for item in cart.items %}
+          <li class="line">
+            {% if item.image %}{{ item.image | image_url: width: 240 | image_tag: class: 'line__image', alt: '', loading: 'lazy' }}{% endif %}
+            <div class="line__body">
+              <a href="{{ item.url }}">{{ item.product.title | escape }}</a>
+              {% unless item.product.has_only_default_variant %}<span class="muted">{{ item.variant.title | escape }}</span>{% endunless %}
+              {% for property in item.properties %}
+                {% assign hidden = property.first | slice: 0, 1 %}
+                {% if hidden != '_' and property.last != blank %}<span class="muted">{{ property.first | escape }}: {{ property.last | escape }}</span>{% endif %}
+              {% endfor %}
+              {% if item.selling_plan_allocation %}<span class="muted">{{ item.selling_plan_allocation.selling_plan.name | escape }}</span>{% endif %}
+              {% for discount in item.line_level_discount_allocations %}<span class="muted">{{ discount.discount_application.title | escape }} −{{ discount.amount | money }}</span>{% endfor %}
+              <label>{{ 'product.quantity' | t }} <input type="number" name="updates[]" value="{{ item.quantity }}" min="0"></label>
+            </div>
+            <div class="line__end">
+              <span>{% if item.original_line_price > item.final_line_price %}<s class="muted">{{ item.original_line_price | money }}</s> {% endif %}{{ item.final_line_price | money }}</span>
+              <a class="link muted" href="{{ item.url_to_remove }}">{{ 'cart.remove' | t }}</a>
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+      <div class="cart__summary">
+        <label for="note">{{ 'cart.note' | t }}</label>
+        <textarea id="note" name="note" rows="3">{{ cart.note | escape }}</textarea>
+        {% for discount in cart.cart_level_discount_applications %}
+          <p class="cart__row"><span>{{ discount.title | escape }}</span><span>−{{ discount.total_allocated_amount | money }}</span></p>
+        {% endfor %}
+        <p class="drawer__total"><span>{{ 'cart.subtotal' | t }}</span><span>{{ cart.total_price | money }}</span></p>
+        <p class="muted">{{ 'cart.taxes' | t }}</p>
+        <button class="button" name="update">{{ 'cart.update' | t }}</button>
+        <button class="button button--solid" name="checkout">{{ 'cart.checkout' | t }}</button>
+        {% if additional_checkout_buttons %}<div class="cart__express">{{ content_for_additional_checkout_buttons }}</div>{% endif %}
+      </div>
+    </form>
+  {% endif %}
+</div>
+{% schema %}
+{ "name": "Cart" }
+{% endschema %}

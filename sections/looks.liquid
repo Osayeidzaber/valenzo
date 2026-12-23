@@ -1,0 +1,203 @@
+<div class="looks full-width">
+  <h2 class="script">{{ section.settings.heading | escape }}</h2>
+  <div class="looks__stage" data-stage="looks">
+    <ul class="looks__fallback">
+      {% for block in section.blocks %}
+        {% assign file = 'look-' | append: block.settings.art | append: '.webp' %}
+        <li {{ block.shopify_attributes }}>
+          {% if block.settings.image %}
+            {{ block.settings.image | image_url: width: 700 | image_tag: loading: 'lazy' }}
+          {% else %}
+            <img src="{{ file | asset_url }}" alt="" width="800" height="1220" loading="lazy">
+          {% endif %}
+          {{ block.settings.name | escape }}
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+  <script type="application/json">
+    {
+      "strings": {
+        "previous": {{ 'looks.previous' | t | json }},
+        "next": {{ 'looks.next' | t | json }},
+        "inLook": {{ 'looks.in_look' | t | json }},
+        "shop": {{ 'looks.shop' | t | json }},
+        "quickAdd": {{ 'product.quick_add' | t: title: '%title%' | json }}
+      },
+      "looks": [
+        {% for block in section.blocks %}
+          {% assign file = 'look-' | append: block.settings.art | append: '.webp' %}
+          {% assign set = block.settings.product %}
+          {
+            "name": {{ block.settings.name | json }},
+            "image": {% if block.settings.image %}{{ block.settings.image | image_url: width: 1000 | json }}{% else %}{{ file | asset_url | json }}{% endif %},
+            "price": {% if set %}{{ set.price | money | strip_html | json }}{% else %}null{% endif %},
+            "url": {{ set.url | json }},
+            "products": [
+              {% for product in block.settings.products %}
+                {
+                  "title": {{ product.title | json }},
+                  "type": {{ product.type | json }},
+                  "url": {{ product.url | json }},
+                  "available": {{ product.available | json }},
+                  "price": {{ product.price | money | strip_html | json }},
+                  "image": {% if product.featured_image %}{{ product.featured_image | image_url: width: 320 | json }}{% else %}null{% endif %},
+                  "spot": {% case forloop.index %}{% when 1 %}[{{ block.settings.x1 }}, {{ block.settings.y1 }}]{% when 2 %}[{{ block.settings.x2 }}, {{ block.settings.y2 }}]{% when 3 %}[{{ block.settings.x3 }}, {{ block.settings.y3 }}]{% else %}null{% endcase %}
+                }{% unless forloop.last %},{% endunless %}
+              {% endfor %}
+            ]
+          }{% unless forloop.last %},{% endunless %}
+        {% endfor %}
+      ]
+    }
+  </script>
+</div>
+<script src="{{ 'stage.js' | asset_url }}" type="module"></script>
+{% schema %}
+{
+  "name": "3D looks",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "New Collection"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "look",
+      "name": "Look",
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "default": "Black"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Cut-out photo",
+          "info": "Full figure on a transparent background (PNG or WebP)."
+        },
+        {
+          "type": "select",
+          "id": "art",
+          "label": "Drawn set to use until there is a photo",
+          "default": "black",
+          "options": [
+            {
+              "value": "black",
+              "label": "Black"
+            },
+            {
+              "value": "chocolate",
+              "label": "Chocolate"
+            },
+            {
+              "value": "grey",
+              "label": "Grey"
+            },
+            {
+              "value": "off-white",
+              "label": "Off white"
+            },
+            {
+              "value": "pink",
+              "label": "Baby pink"
+            }
+          ]
+        },
+        {
+          "type": "product",
+          "id": "product",
+          "label": "The set as one product",
+          "info": "Shows its price and a button to it."
+        },
+        {
+          "type": "product_list",
+          "id": "products",
+          "label": "Pieces in this look",
+          "limit": 8
+        },
+        {
+          "type": "header",
+          "content": "Hotspots",
+          "info": "Where the dots for the first three pieces sit on the photo."
+        },
+        {
+          "type": "range",
+          "id": "x1",
+          "label": "Piece 1: across",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 62
+        },
+        {
+          "type": "range",
+          "id": "y1",
+          "label": "Piece 1: down",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 33
+        },
+        {
+          "type": "range",
+          "id": "x2",
+          "label": "Piece 2: across",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 38
+        },
+        {
+          "type": "range",
+          "id": "y2",
+          "label": "Piece 2: down",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 70
+        },
+        {
+          "type": "range",
+          "id": "x3",
+          "label": "Piece 3: across",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 50
+        },
+        {
+          "type": "range",
+          "id": "y3",
+          "label": "Piece 3: down",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 12
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "3D looks",
+      "blocks": [
+        {
+          "type": "look"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

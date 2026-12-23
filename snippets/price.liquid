@@ -1,0 +1,18 @@
+{% doc %}
+  Product price, with "from" for varying prices and the old price on sale.
+
+  @param {product} product - The product to price
+
+  @example
+  {% render 'price', product: product %}
+{% enddoc %}
+<span class="price">
+  {%- if product.price_varies -%}
+    {{ 'product.from' | t: price: product.price_min | money }}
+  {%- else -%}
+    {{ product.price | money }}
+  {%- endif -%}
+  {%- if product.compare_at_price > product.price %}
+    <s class="muted">{{ product.compare_at_price | money }}</s>
+  {%- endif -%}
+</span>

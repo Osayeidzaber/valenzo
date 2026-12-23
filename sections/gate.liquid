@@ -1,0 +1,55 @@
+<dialog class="gate" id="gate" aria-label="{{ shop.name | escape }}" data-lenis-prevent>
+  <div class="gate__scene" data-stage="gate" aria-hidden="true"></div>
+  <form class="gate__copy" method="dialog">
+    <div class="gate__fallback">{% render 'wordmark' %}</div>
+    <p>{{ section.settings.label | escape }}</p>
+    <button class="button button--light" autofocus>{{ section.settings.button | escape }}</button>
+  </form>
+  <small class="gate__legal">&copy; {{ 'now' | date: '%Y' }}, {{ shop.name | escape }}</small>
+  <div class="gate__flash" aria-hidden="true">{% render 'wordmark' %}</div>
+</dialog>
+{% unless request.design_mode %}
+  <script>
+    (() => {
+      const gate = document.getElementById('gate');
+      const seen = 'valenzo:entered';
+      try {
+        if (sessionStorage.getItem(seen)) return;
+      } catch {}
+      gate.showModal();
+      gate.addEventListener('close', () => {
+        try { sessionStorage.setItem(seen, '1'); } catch {}
+      });
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      let leaving = false;
+      const leave = async (event) => {
+        event.preventDefault();
+        if (leaving) return;
+        leaving = true;
+        gate.classList.add('is-leaving');
+        await gate.querySelector('.gate__flash svg').animate([{ opacity: 0 }, { opacity: 1, offset: 0.25 }, { opacity: 1, offset: 0.8 }, { opacity: 0 }], {
+          duration: 1100,
+          easing: 'ease-in-out',
+          fill: 'both',
+        }).finished;
+        document.documentElement.classList.add('is-covered');
+        gate.close();
+      };
+      gate.querySelector('form').addEventListener('submit', leave);
+      gate.addEventListener('cancel', leave);
+    })();
+  </script>
+{% endunless %}
+{% schema %}
+{
+  "name": "Entrance",
+  "limit": 1,
+  "enabled_on": { "templates": ["index"] },
+  "settings": [
+    { "type": "paragraph", "content": "Shown once per visit. Not shown inside the theme editor." },
+    { "type": "text", "id": "label", "label": "Text", "default": "Winter collection" },
+    { "type": "text", "id": "button", "label": "Button", "default": "Enter" }
+  ],
+  "presets": [{ "name": "Entrance" }]
+}
+{% endschema %}

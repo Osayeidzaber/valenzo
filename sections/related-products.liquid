@@ -1,0 +1,32 @@
+{% if recommendations.performed? %}
+  {% if recommendations.products_count > 0 %}
+    <div class="section">
+      <div class="section__head"><h2>{{ section.settings.heading | escape }}</h2></div>
+      <ul class="grid">
+        {% for item in recommendations.products %}
+          {% render 'product-card', product: item %}
+        {% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+{% else %}
+  <div id="related"></div>
+  <script type="module">
+    const node = document.getElementById('related');
+    const url = {{ routes.product_recommendations_url | append: '?section_id=' | append: section.id | append: '&product_id=' | append: product.id | append: '&limit=4' | json }};
+    const response = await fetch(url);
+    if (response.ok) {
+      const page = new DOMParser().parseFromString(await response.text(), 'text/html');
+      const content = page.querySelector('.section');
+      if (content) node.replaceWith(content);
+    }
+  </script>
+{% endif %}
+{% schema %}
+{
+  "name": "Related products",
+  "enabled_on": { "templates": ["product"] },
+  "settings": [{ "type": "text", "id": "heading", "label": "Heading", "default": "More from the drop" }],
+  "presets": [{ "name": "Related products" }]
+}
+{% endschema %}
