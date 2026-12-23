@@ -1,4 +1,3 @@
-{% if section.blocks.size > 0 or request.design_mode %}
   <div class="strip full-width">
     <div class="strip__head">
       <div>
@@ -24,12 +23,17 @@
                 </span>
               </a>
             </li>
+          {% else %}
+            {% assign photos = 'studio-3,dragon-black,studio-2,dragon-grey,studio-4,studio-5' | split: ',' %}
+            {% for photo in photos %}
+              {% assign file = 'demo-' | append: photo | append: '.webp' %}
+              <li><a href="{{ settings.instagram_url }}" rel="noopener" aria-label="{{ 'instagram.open' | t }}"{% if copy == 2 %} tabindex="-1"{% endif %}><img src="{{ file | asset_url }}" alt="" width="1000" height="1250" loading="lazy"></a></li>
+            {% endfor %}
           {% endfor %}
         </ul>
       {% endfor %}
     </div>
   </div>
-{% endif %}
 {% schema %}
 {
   "name": "Instagram strip",

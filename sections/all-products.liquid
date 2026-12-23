@@ -1,11 +1,16 @@
+{% assign demo = false %}
+{% unless collections.all.products.size > 0 %}{% assign demo = true %}{% endunless %}
 {% assign collection = section.settings.collection | default: collections.all %}
-{% if collection.products.size > 0 %}
+{% if collection.products.size > 0 or demo %}
   <div class="wall">
     <div class="section__head">
       <h2>{{ section.settings.heading | escape }}</h2>
-      <a class="link" href="{{ collection.url }}">{{ 'collection.view_all' | t }}</a>
+      <a class="link" href="{{ collection.url | default: routes.all_products_collection_url }}">{{ 'collection.view_all' | t }}</a>
     </div>
     <ul class="wall__grid">
+      {% if demo %}
+        {% render 'demo-products', limit: section.settings.limit %}
+      {% endif %}
       {% for product in collection.products limit: section.settings.limit %}
         {% render 'product-card', product: product, sizes: '(min-width: 990px) 24rem, 50vw' %}
       {% endfor %}

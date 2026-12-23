@@ -95,6 +95,10 @@
     "none": "Nothing found for “{{ terms }}”.",
     "all": "See all results"
   },
+  "demo": {
+    "badge": "Demo",
+    "notice": "This is a demo product. It is not for sale yet."
+  },
   "newsletter": {
     "email": "Email address",
     "submit": "Sign up",

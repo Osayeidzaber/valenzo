@@ -6,7 +6,7 @@ import SearchDialog from './SearchDialog.vue';
 import { add, cart } from './cart.js';
 import { startQuickAdd } from './quickAdd.js';
 import { startRails } from './rail.js';
-import { startUi } from './ui.js';
+import { notify, startUi } from './ui.js';
 
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const lenis = new Lenis({ lerp: 0.12, autoRaf: true, anchors: true });
@@ -70,6 +70,14 @@ mountProducts(document);
 startQuickAdd(mountProducts);
 startRails();
 startUi();
+
+// Sample products shown while the store is empty have no page to open.
+document.addEventListener('click', (event) => {
+  const link = event.target.closest('a[href*="#demo-"]');
+  if (!link) return;
+  event.preventDefault();
+  notify(window.theme.strings.demo);
+});
 document.addEventListener('shopify:section:load', (event) => mountProducts(event.target));
 
 const showMedia = (id) => {

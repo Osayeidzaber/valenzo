@@ -1,14 +1,18 @@
+{% assign demo = false %}
+{% unless collections.all.products.size > 0 %}{% assign demo = true %}{% endunless %}
 {% paginate collection.products by section.settings.per_page %}
   <div class="section">
     <div class="section__head">
       <h1>{{ collection.title | escape }}</h1>
-      <span class="muted">{{ 'collection.count' | t: count: collection.products_count }}</span>
+      {% unless demo %}<span class="muted">{{ 'collection.count' | t: count: collection.products_count }}</span>{% endunless %}
     </div>
     {% if collection.description != blank %}<div class="rte">{{ collection.description }}</div>{% endif %}
 
-    {% render 'filters', results: collection, clear_url: collection.url %}
+    {% unless demo %}{% render 'filters', results: collection, clear_url: collection.url %}{% endunless %}
 
-    {% if collection.products.size > 0 %}
+    {% if demo %}
+      <ul class="grid">{% render 'demo-products' %}</ul>
+    {% elsif collection.products.size > 0 %}
       <ul class="grid">
         {% for product in collection.products %}
           {% render 'product-card', product: product %}

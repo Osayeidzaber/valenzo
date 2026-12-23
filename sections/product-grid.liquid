@@ -1,14 +1,19 @@
-{% if section.settings.collection.products.size > 0 %}
+{% assign demo = false %}
+{% unless collections.all.products.size > 0 %}{% assign demo = true %}{% endunless %}
+{% if section.settings.collection.products.size > 0 or demo %}
   <div class="section rail">
     <div class="section__head">
       <h2>{{ section.settings.heading | escape }}</h2>
-      <a class="link" href="{{ section.settings.collection.url }}">{{ 'collection.view_all' | t }}</a>
+      <a class="link" href="{{ section.settings.collection.url | default: routes.all_products_collection_url }}">{{ 'collection.view_all' | t }}</a>
       <div class="rail__arrows">
         <button type="button" data-rail="-1" aria-label="{{ 'general.previous' | t }}">{% render 'icon', name: 'previous' %}</button>
         <button type="button" data-rail="1" aria-label="{{ 'general.next' | t }}">{% render 'icon', name: 'next' %}</button>
       </div>
     </div>
     <ul class="rail__track">
+      {% if demo %}
+        {% render 'demo-products' %}
+      {% endif %}
       {% for product in section.settings.collection.products limit: section.settings.limit %}
         {% render 'product-card', product: product %}
       {% endfor %}

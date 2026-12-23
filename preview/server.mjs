@@ -45,6 +45,9 @@ const products = [
 ];
 const sort_options = [{ value: 'manual', name: 'Featured' }, { value: 'price-ascending', name: 'Price, low to high' }];
 const collection = { title: 'Winter collection', url: '/collections/all', products, products_count: products.length, filters: [{ label: 'Availability', type: 'list', active_values: [{ label: 'In stock', url_to_remove: '/collections/all' }], values: [{ label: 'In stock', param_name: 'filter.v.availability', value: '1', active: true, count: 6 }, { label: 'Out of stock', param_name: 'filter.v.availability', value: '0', count: 0 }] }, { label: 'Price', type: 'price_range', range_max: 265000, active_values: [], min_value: { param_name: 'filter.v.price.gte' }, max_value: { param_name: 'filter.v.price.lte' } }], sort_options, default_sort_by: 'manual' };
+// EMPTY=1 shows the theme the way a store without products sees it.
+const empty = Boolean(process.env.EMPTY);
+if (empty) Object.assign(collection, { products: [], products_count: 0 });
 const localization = { available_countries: [{ iso_code: 'BD', name: 'Bangladesh', currency: { iso_code: 'BDT' } }, { iso_code: 'IN', name: 'India', currency: { iso_code: 'INR' } }], available_languages: [{ iso_code: 'en', endonym_name: 'English' }], country: { iso_code: 'BD' }, language: { iso_code: 'en' } };
 const cart = { items: [], item_count: 0, total_price: 0, note: '' };
 function recount() {
@@ -153,12 +156,12 @@ async function renderSection(id, config, globals, group) {
     const entry = config.blocks[key];
     return { id: key, type: entry.type, settings: withDefaults(schema.blocks.find(({ type }) => type === entry.type).settings, entry.settings) };
   });
-  if (config.type === 'looks') blocks.forEach((entry) => {
+  if (config.type === 'looks' && !empty) blocks.forEach((entry) => {
     const [line, ...colour] = entry.settings.name.toLowerCase().split(' ');
     entry.settings.product = products[line === 'dragon' ? 0 : 1];
     entry.settings.products = [products[2], entry.settings.product].map((item) => ({ ...item, featured_image: (item.media.find(({ alt }) => alt.toLowerCase().endsWith(`, ${colour.join(' ')}`)) ?? item.media[0]).preview_image }));
   });
-  if (config.type === 'instagram') ['studio-3', 'dragon-black', 'studio-2', 'dragon-white', 'studio-4', 'studio-5'].forEach((name, i) => blocks.push({ id: `photo-${i}`, type: 'photo', settings: { image: { src: `/preview/media/${name}.webp`, alt: '' }, likes: String(120 + i * 37) } }));
+  if (config.type === 'instagram' && !empty) ['studio-3', 'dragon-black', 'studio-2', 'dragon-white', 'studio-4', 'studio-5'].forEach((name, i) => blocks.push({ id: `photo-${i}`, type: 'photo', settings: { image: { src: `/preview/media/${name}.webp`, alt: '' }, likes: String(120 + i * 37) } }));
   const section = { id, settings: withDefaults(schema.settings, config.settings), blocks };
   const html = await engine.parseAndRender(source, { globals, section }, { globals });
   return `<div id="shopify-section-${id}" class="shopify-section${group ? ` shopify-section-group-${group}` : ''}">${html}</div>`;
@@ -176,7 +179,7 @@ async function page(name, extra = {}, status = 200) {
   const globals = {
     shop: { name: 'Valenzo', enabled_payment_types: ['visa', 'master', 'bkash'], policies: [{ title: 'Privacy policy', url: '/policies/privacy-policy' }, { title: 'Refund policy', url: '/policies/refund-policy' }], money_format: 'Tk {{amount}}', customer_accounts_enabled: true }, request: { locale: { iso_code: 'en' } }, cart, collections: [collection],
     routes: { root_url: '/', cart_url: '/cart', cart_add_url: '/cart/add', all_products_collection_url: '/collections/all', search_url: '/search', predictive_search_url: '/search/suggest', account_url: '/account', product_recommendations_url: '/recommendations/products' },
-    settings, localization, canonical_url: '/', powered_by_link: '', page_description: 'Preview', template: { name }, current_page: 1, page_title: 'Valenzo', recommendations: {}, search: {}, ...extra,
+    settings, localization, canonical_url: '/', powered_by_link: '', page_description: 'Preview', template: { name }, current_page: 1, page_title: 'Valenzo', collections: { all: collection }, recommendations: {}, search: {}, ...extra,
   };
   const layout = typeof template.layout === 'string' ? template.layout : 'theme';
   const content_for_layout = await renderTemplate(template, globals);
@@ -258,4 +261,4 @@ createServer(async (request, response) => {
   });
   response.writeHead(result.status, { 'Content-Type': `${result.type}${result.type?.startsWith('text') ? '; charset=utf-8' : ''}`, 'Cache-Control': 'no-store' });
   response.end(result.body);
-}).listen(4173, '127.0.0.1', () => console.log('Preview: http://localhost:4173'));
+}).listen(process.env.PORT ?? 4173, '127.0.0.1', () => console.log(`Preview: http://localhost:${process.env.PORT ?? 4173}`));

@@ -5,9 +5,6 @@
   {% render 'theme-data' %}
 {% enddoc %}
 <script>
-  try {
-    if (sessionStorage.getItem('valenzo:tiles')) document.documentElement.classList.add('is-covered');
-  } catch {}
   window.theme = {
     moneyFormat: {{ shop.money_format | strip_html | json }},
     routes: {
@@ -17,6 +14,7 @@
       suggest: {{ routes.predictive_search_url | json }}
     },
     strings: {
+      demo: {{ 'demo.notice' | t | json }},
       cart: {{ 'cart.title' | t | json }},
       close: {{ 'general.close' | t | json }},
       empty: {{ 'cart.empty' | t | json }},
