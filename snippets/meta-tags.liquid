@@ -17,6 +17,9 @@
 {% endif %}
 
 {%- liquid
+  if request.path contains '/products/demo-' and request.page_type == '404'
+    assign page_title = request.path | split: '/products/demo-' | last | replace: '-', ' ' | capitalize
+  endif
   assign og_title = page_title | default: shop.name
   assign og_url = canonical_url | default: request.origin
   assign og_type = 'website'

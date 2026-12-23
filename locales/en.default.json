@@ -97,6 +97,12 @@
   },
   "demo": {
     "badge": "Demo",
+    "colour": "Colour",
+    "size": "Size",
+    "buy_now": "Buy it now",
+    "delivery": "Delivery",
+    "delivery_text": "Nationwide delivery across Bangladesh.",
+    "more": "More from the drop",
     "notice": "This is a demo product. It is not for sale yet."
   },
   "newsletter": {

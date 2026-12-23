@@ -66,6 +66,7 @@ const money = (cents) => `Tk ${(cents / 100).toLocaleString('en-US', { minimumFr
 const named = (args) => Object.fromEntries(args.filter(Array.isArray));
 const esc = (value) => String(value).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 const attributes = (object) => Object.entries(object).filter(([key, value]) => value != null && key !== 'widths').map(([key, value]) => ` ${key}="${esc(value)}"`).join('');
+const handleize = (value) => String(value ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const money0 = (cents) => money(cents);
 const filters = {
   font_url: () => '/preview/media/inter.woff2',
@@ -84,7 +85,7 @@ const filters = {
   stylesheet_tag: (href) => `<link rel="stylesheet" href="${href}">`,
   preload_tag: (href, ...args) => `<link rel="preload" href="${href}"${attributes(named(args))}>`,
   media_tag: () => '', placeholder_svg_tag: (_, name) => `<svg class="${name}" viewBox="0 0 10 10"><rect width="10" height="10"/></svg>`,
-  money, handle: (value) => String(value).toLowerCase(), json: (value) => JSON.stringify(value?.valueOf() ?? null).replace(/</g, '\\u003c'),
+  money, handle: handleize, handleize, json: (value) => JSON.stringify(value?.valueOf() ?? null).replace(/</g, '\\u003c'),
   structured_data: (item) => JSON.stringify({ '@context': 'https://schema.org', '@type': 'Product', name: item.title }),
   default_errors: () => '', time_tag: (value) => value,
   t(key, ...args) {
@@ -251,7 +252,7 @@ async function handle(request) {
   }
   if (path === '/pages/contact') return page('page.contact', { page: { title: 'Contact', content: '' } });
   if (path === '/password') return page('password');
-  return page('404', {}, 404);
+  return page('404', { request: { locale: { iso_code: 'en' }, path, page_type: '404' } }, 404);
 }
 
 createServer(async (request, response) => {

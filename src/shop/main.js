@@ -71,10 +71,9 @@ startQuickAdd(mountProducts);
 startRails();
 startUi();
 
-// Sample products shown while the store is empty have no page to open.
-document.addEventListener('click', (event) => {
-  const link = event.target.closest('a[href*="#demo-"]');
-  if (!link) return;
+// Sample products shown while the store is empty cannot go in the cart.
+document.addEventListener('submit', (event) => {
+  if (!event.target.matches('[data-demo]')) return;
   event.preventDefault();
   notify(window.theme.strings.demo);
 });

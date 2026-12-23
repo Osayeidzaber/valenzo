@@ -1,25 +1,25 @@
 {% doc %}
-  Sample product cards, hardcoded for a store that has no products yet.
+  Sample product cards for a store that has no products yet.
 
   @param {number} [limit] - How many cards to show
 
   @example
   {% render 'demo-products', limit: 9 %}
 {% enddoc %}
-{% liquid
-  assign limit = limit | default: 9
-  assign items = 'Dragon Legacy Set|dragon-black|dragon-grey|265000,Winter Set|set-chocolate|set-pink|265000,Premium Blank Hoodie|blank-black|blank-pink|145000,Flame Sweatpants|flame-white|flame-black|125000,Boxy Fit Henley|henley-chocolate|henley-black|95000,Thorn Sweatpants|thorn-black|thorn-white|125000,Double Zipper Hoodie|zip-grey||165000,Script Sweatpants White|script-white||125000,Script Sweatpants Black|script-black||125000' | split: ','
-%}
+{% capture data %}{% render 'demo-data' %}{% endcapture %}
+{% assign limit = limit | default: 9 %}
+{% assign items = data | split: '~' %}
 {% for item in items limit: limit %}
-  {% assign parts = item | split: '|' %}
-  {% assign first = 'demo-' | append: parts[1] | append: '.webp' %}
-  {% assign second = 'demo-' | append: parts[2] | append: '.webp' %}
-  {% assign price = parts[3] | times: 1 %}
+  {% assign parts = item | strip | split: '|' %}
+  {% assign colours = parts[3] | split: ',' %}
+  {% assign first = colours[0] | handleize | prepend: '-' | prepend: parts[1] | prepend: 'demo-' | append: '.webp' %}
+  {% assign second = colours[1] | handleize | prepend: '-' | prepend: parts[1] | prepend: 'demo-' | append: '.webp' %}
+  {% assign price = parts[2] | times: 1 %}
   <li class="card">
-    <a href="{{ routes.all_products_collection_url }}#demo-{{ parts[1] }}">
-      <div class="card__media{% if parts[2] != '' %} card__media--pair{% endif %}">
+    <a href="/products/demo-{{ parts[0] | handleize }}">
+      <div class="card__media{% if colours.size > 1 %} card__media--pair{% endif %}">
         <img src="{{ first | asset_url }}" alt="{{ parts[0] | escape }}" width="1000" height="1250" loading="lazy">
-        {% if parts[2] != '' %}<img src="{{ second | asset_url }}" alt="" width="1000" height="1250" loading="lazy">{% endif %}
+        {% if colours.size > 1 %}<img src="{{ second | asset_url }}" alt="" width="1000" height="1250" loading="lazy">{% endif %}
         <span class="card__badge">{{ 'demo.badge' | t }}</span>
       </div>
       <div class="card__text">

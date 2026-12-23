@@ -1,6 +1,5 @@
 {% assign demo = false %}
 {% unless collections.all.products.size > 0 %}{% assign demo = true %}{% endunless %}
-{% assign demo_url = routes.all_products_collection_url | append: '#demo-' %}
 <div class="looks full-width">
   <h2 class="script">{{ section.settings.heading | escape }}</h2>
   <div class="looks__stage" data-stage="looks">
@@ -31,18 +30,20 @@
         {% for block in section.blocks %}
           {% assign file = 'look-' | append: block.settings.art | append: '.webp' %}
           {% assign set = block.settings.product %}
+          {% assign demo_set = '/products/demo-winter-set' %}
+          {% if block.settings.art contains 'dragon' %}{% assign demo_set = '/products/demo-dragon-legacy-set' %}{% endif %}
           {
             "name": {{ block.settings.name | json }},
             "image": {% if block.settings.image %}{{ block.settings.image | image_url: width: 1000 | json }}{% else %}{{ file | asset_url | json }}{% endif %},
             "price": {% if set %}{{ set.price | money | strip_html | json }}{% elsif demo %}{{ 265000 | money | strip_html | json }}{% else %}null{% endif %},
-            "url": {% if demo %}{{ demo_url | append: 'set' | json }}{% else %}{{ set.url | json }}{% endif %},
+            "url": {% if demo %}{{ demo_set | json }}{% else %}{{ set.url | json }}{% endif %},
             "products": [
               {% if demo %}
                 {% assign colour = block.settings.art | split: '-' | last %}
                 {% case colour %}{% when 'white' %}{% assign colour = 'off-white' %}{% endcase %}
                 {% assign hoodie = 'demo-blank-' | append: colour | append: '.webp' %}
-                { "title": "Premium Blank Hoodie", "type": {{ 'demo.badge' | t | json }}, "url": {{ demo_url | append: 'hoodie' | json }}, "available": false, "price": {{ 145000 | money | strip_html | json }}, "image": {{ hoodie | asset_url | json }}, "spot": [{{ block.settings.x1 }}, {{ block.settings.y1 }}] },
-                { "title": {% if block.settings.art contains 'dragon' %}"Dragon Legacy Set"{% else %}"Winter Set"{% endif %}, "type": {{ 'demo.badge' | t | json }}, "url": {{ demo_url | append: 'set' | json }}, "available": false, "price": {{ 265000 | money | strip_html | json }}, "image": {{ file | asset_url | json }}, "spot": [{{ block.settings.x2 }}, {{ block.settings.y2 }}] }
+                { "title": "Premium Blank Hoodie", "type": {{ 'demo.badge' | t | json }}, "url": "/products/demo-premium-blank-hoodie", "available": false, "price": {{ 145000 | money | strip_html | json }}, "image": {{ hoodie | asset_url | json }}, "spot": [{{ block.settings.x1 }}, {{ block.settings.y1 }}] },
+                { "title": {% if block.settings.art contains 'dragon' %}"Dragon Legacy Set"{% else %}"Winter Set"{% endif %}, "type": {{ 'demo.badge' | t | json }}, "url": {{ demo_set | json }}, "available": false, "price": {{ 265000 | money | strip_html | json }}, "image": {{ file | asset_url | json }}, "spot": [{{ block.settings.x2 }}, {{ block.settings.y2 }}] }
               {% else %}
               {% for product in block.settings.products %}
                 {

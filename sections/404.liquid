@@ -1,8 +1,20 @@
-<div class="section narrow">
-  <h1>{{ 'not_found.title' | t }}</h1>
-  <p>{{ 'not_found.text' | t }}</p>
-  <a class="button button--solid" href="{{ routes.all_products_collection_url }}">{{ 'cart.browse' | t }}</a>
-</div>
+{% capture demo_page %}
+  {% unless collections.all.products.size > 0 %}
+    {% if request.path contains '/products/demo-' %}
+      {% assign handle = request.path | split: '/products/demo-' | last %}
+      {% render 'demo-product', handle: handle %}
+    {% endif %}
+  {% endunless %}
+{% endcapture %}
+{% if demo_page contains 'data-demo' %}
+  {{ demo_page }}
+{% else %}
+  <div class="section narrow">
+    <h1>{{ 'not_found.title' | t }}</h1>
+    <p>{{ 'not_found.text' | t }}</p>
+    <a class="button button--solid" href="{{ routes.all_products_collection_url }}">{{ 'cart.browse' | t }}</a>
+  </div>
+{% endif %}
 {% schema %}
 { "name": "Page not found" }
 {% endschema %}

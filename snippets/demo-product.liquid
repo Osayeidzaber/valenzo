@@ -1,0 +1,77 @@
+{% doc %}
+  Sample product page. Feeds the same option picker as a real product, but nothing can be bought.
+
+  @param {string} handle - The part of the address after /products/demo-
+
+  @example
+  {% render 'demo-product', handle: 'winter-set' %}
+{% enddoc %}
+{% capture data %}{% render 'demo-data' %}{% endcapture %}
+{% assign items = data | split: '~' %}
+{% assign sizes = 'M,L,XL' | split: ',' %}
+{% for item in items %}
+  {% assign parts = item | strip | split: '|' %}
+  {% assign item_handle = parts[0] | handleize %}
+  {% if item_handle == handle %}
+    {% assign colours = parts[3] | split: ',' %}
+    {% assign price = parts[2] | times: 1 %}
+    <div class="product">
+      <div class="product__media">
+        <div class="product__stage">
+          {% for colour in colours %}
+            {% assign file = colour | handleize | prepend: '-' | prepend: parts[1] | prepend: 'demo-' | append: '.webp' %}
+            <div class="product__item" data-media="{{ forloop.index }}"{% unless forloop.first %} hidden{% endunless %}>
+              <img src="{{ file | asset_url }}" alt="{{ parts[0] | append: ', ' | append: colour | escape }}" width="1000" height="1250"{% unless forloop.first %} loading="lazy"{% endunless %}>
+              <button type="button" class="product__zoom" data-ui="photo" aria-label="{{ 'product.full_screen' | t }}"></button>
+              <span class="card__badge">{{ 'demo.badge' | t }}</span>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <h1 class="product__title">{{ parts[0] | escape }}</h1>
+
+      <div class="product__buy">
+        <form class="product-form" data-demo>
+          <div data-product-form>
+            <script type="application/json">
+              {
+                "quick": false,
+                "selected": 11,
+                "options": [
+                  { "name": {{ 'demo.colour' | t | json }}, "values": [{% for colour in colours %}{ "name": {{ colour | json }}, "swatch": null }{% unless forloop.last %},{% endunless %}{% endfor %}] },
+                  { "name": {{ 'demo.size' | t | json }}, "values": [{% for size in sizes %}{ "name": {{ size | json }}, "swatch": null }{% unless forloop.last %},{% endunless %}{% endfor %}] }
+                ],
+                "variants": [
+                  {% for colour in colours %}
+                    {% assign media = forloop.index %}
+                    {% assign last_colour = forloop.last %}
+                    {% assign file = colour | handleize | prepend: '-' | prepend: parts[1] | prepend: 'demo-' | append: '.webp' %}
+                    {% for size in sizes %}
+                      { "id": {{ media | times: 10 | plus: forloop.index }}, "title": {{ colour | append: ' / ' | append: size | json }}, "options": [{{ colour | json }}, {{ size | json }}], "available": true, "price": {{ price | money | strip_html | json }}, "compare": null, "unit": null, "low": null, "min": 1, "max": null, "step": 1, "media": {{ media }}, "image": {{ file | asset_url | json }} }{% unless last_colour and forloop.last %},{% endunless %}
+                    {% endfor %}
+                  {% endfor %}
+                ]
+              }
+            </script>
+            <p class="product-form__price">{{ price | money }}</p>
+            <button class="button button--solid">{{ 'product.add' | t }}</button>
+          </div>
+          <button class="button product-form__now">{{ 'demo.buy_now' | t }}</button>
+        </form>
+      </div>
+
+      <div class="product__details">
+        <div class="rte"><p>{{ parts[4] | escape }}</p></div>
+        <details class="accordion">
+          <summary>{{ 'demo.delivery' | t }}</summary>
+          <div class="rte"><p>{{ 'demo.delivery_text' | t }}</p></div>
+        </details>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section__head"><h2>{{ 'demo.more' | t }}</h2></div>
+      <ul class="grid">{% render 'demo-products', limit: 4 %}</ul>
+    </div>
+  {% endif %}
+{% endfor %}
