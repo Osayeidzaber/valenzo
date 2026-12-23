@@ -5,9 +5,11 @@
     "footer": {
       "type": "footer",
       "settings": {
+        "text": "Nationwide delivery across Bangladesh",
         "heading": "Hear about the next drop",
         "menu": "footer",
-        "show_payment_icons": true
+        "show_payment_icons": true,
+        "shop_menu": "main-menu"
       }
     }
   },
