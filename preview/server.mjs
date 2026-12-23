@@ -39,6 +39,7 @@ const products = [
   product('Flame Sweatpants', 'flame', 'Pants', 125000, ['White', 'Black'], sample('Baggy sweatpants with a flame print.')),
   product('Boxy Fit Henley', 'henley', 'Top', 95000, ['Chocolate', 'Black', 'White'], sample('Long sleeve henley with a boxy fit.')),
   product('Thorn Sweatpants', 'thorn', 'Pants', 125000, ['Black', 'White'], sample('Baggy sweatpants with a thorn print.')),
+  product('Double Zipper Hoodie', 'zip', 'Hoodie', 165000, ['Grey'], sample('Oversized, boxy fit in 400+ GSM fleece with a double metal zipper.')),
   product('Script Sweatpants White', 'script', 'Pants', 125000, ['White'], sample('One-variant product.'), []),
   product('Script Sweatpants Black', 'script', 'Pants', 125000, ['Black'], sample('One-variant product.'), []),
 ];

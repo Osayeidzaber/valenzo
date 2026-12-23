@@ -10,8 +10,8 @@
     "hero": {
       "type": "hero",
       "settings": {
-        "eyebrow": "",
-        "heading": "Dragon Legacy",
+        "eyebrow": "Dragon Legacy",
+        "heading": "Winter, redefined",
         "button": "Shop the set"
       }
     },
@@ -39,11 +39,11 @@
             "art": "dragon-grey"
           }
         },
-        "winter-grey": {
+        "winter-black": {
           "type": "look",
           "settings": {
-            "name": "Winter grey",
-            "art": "winter-grey"
+            "name": "Winter black",
+            "art": "winter-black"
           }
         },
         "dragon-white": {
@@ -52,14 +52,22 @@
             "name": "Dragon white",
             "art": "dragon-white"
           }
+        },
+        "winter-grey": {
+          "type": "look",
+          "settings": {
+            "name": "Winter grey",
+            "art": "winter-grey"
+          }
         }
       },
       "block_order": [
         "dragon-black",
         "winter-off-white",
         "dragon-grey",
-        "winter-grey",
-        "dragon-white"
+        "winter-black",
+        "dragon-white",
+        "winter-grey"
       ],
       "settings": {
         "heading": "New Collection"
@@ -85,7 +93,7 @@
       "settings": {
         "heading": "All products",
         "collection": "all",
-        "limit": 12
+        "limit": 9
       }
     }
   },

@@ -151,13 +151,12 @@ input[type="checkbox"] { accent-color: var(--ink); width: 1.1rem; height: 1.1rem
 /* Hero: pinned while the next section slides over it */
 .shopify-section:has(> .hero) { position: sticky; top: 0; z-index: 0; margin-top: calc(-1 * var(--header)); background: var(--paper); }
 .shopify-section:has(> .hero) ~ .shopify-section { position: relative; z-index: 1; background: var(--paper); }
-.hero { position: relative; display: grid; align-items: end; height: 100svh; min-height: 34rem; overflow: hidden; color: #fff; }
+.hero { position: relative; display: grid; place-items: center; height: 100svh; min-height: 34rem; overflow: hidden; color: #fff; }
 .hero__media { position: absolute; inset: 0; }
-.hero__media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(5 5 6 / 0.45), rgb(5 5 6 / 0.05) 28%, rgb(5 5 6 / 0.12) 50%, rgb(5 5 6 / 0.85)); }
-.hero__image, .hero__trio img { width: 100%; height: 100%; object-fit: cover; }
-.hero__trio { display: grid; grid-template-columns: repeat(3, 1fr); height: 100%; }
-.hero__trio img { min-height: 0; object-position: 50% 30%; }
-.hero__copy { position: relative; display: grid; justify-items: start; gap: 1.5rem; width: 100%; padding: 0 var(--gutter) clamp(2.5rem, 5vw, 4rem); }
+.hero__media::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 26% at 50% 54%, rgb(5 5 6 / 0.62), transparent); }
+.hero__media picture { display: contents; }
+.hero__image { width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+.hero__copy { position: relative; display: grid; justify-items: center; gap: 1.25rem; padding: 6rem var(--gutter) 0; text-align: center; }
 .hero__copy > * { animation: rise 0.8s 0.35s var(--ease) backwards; }
 .hero__copy > :nth-child(2) { animation-delay: 0.43s; }
 .hero__copy > :nth-child(3) { animation-delay: 0.51s; }
@@ -173,7 +172,7 @@ body:has(.gate[open]) .hero__copy > * { animation-play-state: paused; }
 }
 
 /* Looks */
-.looks { overflow: hidden; padding-top: clamp(3rem, 5vw, 4.5rem); background: linear-gradient(var(--paper), #1b1b1e 45%, #222226 68%, var(--paper) 98%); }
+.looks { overflow: hidden; padding-top: clamp(3rem, 5vw, 4.5rem); }
 .script { text-align: center; font-family: "Pinyon Script", "Snell Roundhand", cursive; font-weight: 400; letter-spacing: 0; font-size: clamp(2.5rem, 4.2vw, 3.75rem); line-height: 1.15; }
 .looks__stage { position: relative; height: max(36rem, 82svh); }
 .looks__app { position: absolute; inset: 0; }
@@ -182,8 +181,8 @@ body:has(.gate[open]) .hero__copy > * { animation-play-state: paused; }
 .looks__title span { padding: 0.25rem 0.75rem; border-radius: 99px; color: var(--paper); background: var(--ink); font-size: var(--small); font-weight: 600; font-variant-numeric: tabular-nums; }
 .looks__row { position: absolute; isolation: isolate; inset: 5.25rem 0 5rem; cursor: grab; touch-action: pan-y; user-select: none; }
 .looks__row:active { cursor: grabbing; }
-.figure { position: absolute; inset: 0 auto 0 50%; aspect-ratio: 620 / 1100; translate: -50% 0; transform-origin: 50% 58%; opacity: 0; will-change: transform, opacity; }
-.figure > img { width: 100%; height: 100%; -webkit-user-drag: none; }
+.figure { position: absolute; inset: 0 auto 0 50%; aspect-ratio: 4 / 5; background: var(--paper); translate: -50% 0;  opacity: 0; will-change: transform, opacity; }
+.figure > img { width: 100%; height: 100%; object-fit: cover; -webkit-user-drag: none; }
 .looks__fallback { display: flex; height: 100%; gap: 2rem; align-items: center; padding-inline: var(--gutter); overflow-x: auto; }
 .looks__fallback li { flex: 0 0 min(60vw, 18rem); text-align: center; }
 .looks__fallback img { width: 100%; height: auto; }
@@ -245,12 +244,10 @@ body:has(.gate[open]) .hero__copy > * { animation-play-state: paused; }
 .rail__track.is-dragging { scroll-snap-type: none; cursor: grabbing; user-select: none; }
 .rail__arrows button { transition: opacity 0.25s; }
 .rail__arrows button:disabled { opacity: 0.3; }
-/* All products: two across, edge to edge */
+/* All products: three across, two on phones */
+.rail, .wall { width: 100%; max-width: 68rem; margin-inline: auto; }
 .wall { padding-bottom: clamp(3rem, 5.5vw, 5.5rem); }
-.wall .section__head { padding-inline: var(--gutter); }
-.wall__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 0.25rem; }
-.wall .card__text { padding-inline: var(--gutter); }
-.wall .card .plus { top: 0.5rem; right: 0.5rem; }
+.wall__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem 1rem; }
 .wall__more { display: flex; width: fit-content; margin: 3rem auto 0; }
 .rail__arrows { display: flex; margin-right: -0.75rem; }
 .rail__arrows button { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; }
@@ -482,18 +479,15 @@ body:has(.gate[open]) .hero__copy > * { animation-play-state: paused; }
 }
 @media (max-width: 749px) {
   .header__logo svg, .header__logo img { width: 6rem; }
-  .hero__trio { grid-template-columns: 1fr; }
-  .hero__copy { padding-bottom: 5rem; }
-  .hero__trio img:not(:nth-child(2)) { display: none; }
   .rail__track { grid-auto-columns: 68%; margin-right: calc(-1 * var(--gutter)); }
   .rail__arrows { display: none; }
-  .wall .card__text { padding-inline: 0.75rem; }
+  .wall__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 0.75rem; }
   .line { grid-template-columns: 5rem minmax(0, 1fr); }
   .line__end { grid-column: 2; flex-flow: row wrap; align-items: center; gap: 0 1rem; white-space: normal; }
   .card__text { flex-direction: column; gap: 0rem; }
   .looks__stage { height: auto; }
   .looks__app { position: relative; padding-top: 5.75rem; }
-  .looks__row { position: relative; inset: auto; height: 31rem; overflow: clip; }
+  .looks__row { position: relative; inset: auto; height: 24rem; overflow: clip; }
   .looks__controls { position: static; }
   .looks__panel { position: static; translate: none; width: auto; margin: 1rem var(--gutter) 0; }
   .looks__panel ul { grid-auto-flow: column; grid-auto-columns: calc(50% - 0.45rem); max-height: none; padding-bottom: 0; overflow: auto hidden; mask-image: linear-gradient(90deg, #000 calc(100% - 1.5rem), transparent); }

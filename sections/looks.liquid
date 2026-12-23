@@ -8,7 +8,7 @@
           {% if block.settings.image %}
             {{ block.settings.image | image_url: width: 700 | image_tag: loading: 'lazy' }}
           {% else %}
-            <img src="{{ file | asset_url }}" alt="" width="620" height="1100" loading="lazy">
+            <img src="{{ file | asset_url }}" alt="" width="864" height="1080" loading="lazy">
           {% endif %}
           {{ block.settings.name | escape }}
         </li>
@@ -78,8 +78,8 @@
         {
           "type": "image_picker",
           "id": "image",
-          "label": "Cut-out photo",
-          "info": "Full figure on a transparent background (PNG or WebP)."
+          "label": "Photo",
+          "info": "Upright photo, 4:5, such as 1200 by 1500 pixels."
         },
         {
           "type": "select",
@@ -91,7 +91,8 @@
             { "value": "dragon-grey", "label": "Dragon, grey" },
             { "value": "dragon-white", "label": "Dragon, white" },
             { "value": "winter-off-white", "label": "Winter, off white" },
-            { "value": "winter-grey", "label": "Winter, grey" }
+            { "value": "winter-grey", "label": "Winter, grey" },
+            { "value": "winter-black", "label": "Winter, black" }
           ]
         },
         {

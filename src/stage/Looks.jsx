@@ -14,11 +14,11 @@ function arrange(stage, turn) {
     const distance = Math.abs(offset);
     const near = Math.min(distance, 1);
     const away = near * near * (3 - 2 * near);
-    const x = Math.sign(offset) * (near * 0.32 + (distance - near) * 0.21) * height;
+    const x = Math.sign(offset) * (near * 0.69 + (distance - near) * 0.52) * height;
     const edge = Math.min(Math.max(count / 2 - distance, 0), 1);
     const { style } = figures[i];
-    style.transform = `translate3d(${x}px, 0, 0) scale(${mix(1, 0.52, away)})`;
-    style.opacity = mix(1, 0.4, away) * edge;
+    style.transform = `translate3d(${x}px, 0, 0) scale(${mix(1, 0.62, away)})`;
+    style.opacity = mix(1, 0.45, away) * edge;
     style.zIndex = 100 - Math.round(distance * 10);
   }
 }
@@ -144,7 +144,7 @@ export function Looks({ looks, strings, still }) {
           const front = i === modulo(target, slots.length);
           return (
             <div className="figure" key={i} onClick={(event) => !event.target.closest('a') && setTarget((now) => now + (Math.round(wrap(i - now, slots.length)) || 1))}>
-              <img src={item.image} alt={front ? item.name : ''} width="620" height="1100" decoding="async" />
+              <img src={item.image} alt={front ? item.name : ''} width="864" height="1080" decoding="async" />
               {front && settled && item.products.filter(({ spot }) => spot).map((product) => (
                 <a className="spot" href={product.url} key={product.url} style={{ left: `${product.spot[0]}%`, top: `${product.spot[1]}%` }} aria-label={`${product.title}, ${product.price}`}>
                   <i />

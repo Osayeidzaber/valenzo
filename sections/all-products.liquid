@@ -1,13 +1,13 @@
 {% assign collection = section.settings.collection | default: collections.all %}
 {% if collection.products.size > 0 %}
-  <div class="wall full-width">
+  <div class="wall">
     <div class="section__head">
       <h2>{{ section.settings.heading | escape }}</h2>
       <a class="link" href="{{ collection.url }}">{{ 'collection.view_all' | t }}</a>
     </div>
     <ul class="wall__grid">
       {% for product in collection.products limit: section.settings.limit %}
-        {% render 'product-card', product: product, sizes: '50vw' %}
+        {% render 'product-card', product: product, sizes: '(min-width: 990px) 24rem, 50vw' %}
       {% endfor %}
     </ul>
     {% if collection.products_count > section.settings.limit %}
@@ -21,7 +21,7 @@
   "settings": [
     { "type": "text", "id": "heading", "label": "Heading", "default": "All products" },
     { "type": "collection", "id": "collection", "label": "Collection", "info": "Shows every product until you choose one." },
-    { "type": "range", "id": "limit", "label": "Products to show", "min": 2, "max": 24, "step": 2, "default": 12 }
+    { "type": "range", "id": "limit", "label": "Products to show", "min": 3, "max": 24, "step": 3, "default": 9 }
   ],
   "presets": [{ "name": "All products" }]
 }
