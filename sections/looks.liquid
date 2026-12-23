@@ -43,7 +43,7 @@
                 {% assign hoodie = 'demo-blank-' | append: colour | append: '.webp' %}
                 { "title": "Premium Blank Hoodie", "type": {{ 'demo.badge' | t | json }}, "url": {{ demo_url | append: 'hoodie' | json }}, "available": false, "price": {{ 145000 | money | strip_html | json }}, "image": {{ hoodie | asset_url | json }}, "spot": [{{ block.settings.x1 }}, {{ block.settings.y1 }}] },
                 { "title": {% if block.settings.art contains 'dragon' %}"Dragon Legacy Set"{% else %}"Winter Set"{% endif %}, "type": {{ 'demo.badge' | t | json }}, "url": {{ demo_url | append: 'set' | json }}, "available": false, "price": {{ 265000 | money | strip_html | json }}, "image": {{ file | asset_url | json }}, "spot": [{{ block.settings.x2 }}, {{ block.settings.y2 }}] }
-              {% endif %}
+              {% else %}
               {% for product in block.settings.products %}
                 {
                   "title": {{ product.title | json }},
@@ -55,6 +55,7 @@
                   "spot": {% case forloop.index %}{% when 1 %}[{{ block.settings.x1 }}, {{ block.settings.y1 }}]{% when 2 %}[{{ block.settings.x2 }}, {{ block.settings.y2 }}]{% when 3 %}[{{ block.settings.x3 }}, {{ block.settings.y3 }}]{% else %}null{% endcase %}
                 }{% unless forloop.last %},{% endunless %}
               {% endfor %}
+              {% endif %}
             ]
           }{% unless forloop.last %},{% endunless %}
         {% endfor %}
