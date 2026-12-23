@@ -16,7 +16,7 @@
   {% assign second = colours[1] | handleize | prepend: '-' | prepend: parts[1] | prepend: 'demo-' | append: '.webp' %}
   {% assign price = parts[2] | times: 1 %}
   <li class="card">
-    <a href="/products/demo-{{ parts[0] | handleize }}">
+    <a href="{{ routes.all_products_collection_url }}?view=demo-{{ parts[0] | handleize }}">
       <div class="card__media{% if colours.size > 1 %} card__media--pair{% endif %}">
         <img src="{{ first | asset_url }}" alt="{{ parts[0] | escape }}" width="1000" height="1250" loading="lazy">
         {% if colours.size > 1 %}<img src="{{ second | asset_url }}" alt="" width="1000" height="1250" loading="lazy">{% endif %}

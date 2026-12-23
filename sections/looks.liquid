@@ -30,8 +30,8 @@
         {% for block in section.blocks %}
           {% assign file = 'look-' | append: block.settings.art | append: '.webp' %}
           {% assign set = block.settings.product %}
-          {% assign demo_set = '/products/demo-winter-set' %}
-          {% if block.settings.art contains 'dragon' %}{% assign demo_set = '/products/demo-dragon-legacy-set' %}{% endif %}
+          {% assign demo_set = routes.all_products_collection_url | append: '?view=demo-winter-set' %}
+          {% if block.settings.art contains 'dragon' %}{% assign demo_set = routes.all_products_collection_url | append: '?view=demo-dragon-legacy-set' %}{% endif %}
           {
             "name": {{ block.settings.name | json }},
             "image": {% if block.settings.image %}{{ block.settings.image | image_url: width: 1000 | json }}{% else %}{{ file | asset_url | json }}{% endif %},
@@ -42,7 +42,7 @@
                 {% assign colour = block.settings.art | split: '-' | last %}
                 {% case colour %}{% when 'white' %}{% assign colour = 'off-white' %}{% endcase %}
                 {% assign hoodie = 'demo-blank-' | append: colour | append: '.webp' %}
-                { "title": "Premium Blank Hoodie", "type": {{ 'demo.badge' | t | json }}, "url": "/products/demo-premium-blank-hoodie", "available": false, "price": {{ 145000 | money | strip_html | json }}, "image": {{ hoodie | asset_url | json }}, "spot": [{{ block.settings.x1 }}, {{ block.settings.y1 }}] },
+                { "title": "Premium Blank Hoodie", "type": {{ 'demo.badge' | t | json }}, "url": {{ routes.all_products_collection_url | append: '?view=demo-premium-blank-hoodie' | json }}, "available": false, "price": {{ 145000 | money | strip_html | json }}, "image": {{ hoodie | asset_url | json }}, "spot": [{{ block.settings.x1 }}, {{ block.settings.y1 }}] },
                 { "title": {% if block.settings.art contains 'dragon' %}"Dragon Legacy Set"{% else %}"Winter Set"{% endif %}, "type": {{ 'demo.badge' | t | json }}, "url": {{ demo_set | json }}, "available": false, "price": {{ 265000 | money | strip_html | json }}, "image": {{ file | asset_url | json }}, "spot": [{{ block.settings.x2 }}, {{ block.settings.y2 }}] }
               {% else %}
               {% for product in block.settings.products %}

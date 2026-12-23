@@ -242,6 +242,8 @@ async function handle(request) {
       return page('product', { product: { ...found, selected_or_first_available_variant: current }, page_title: found.title });
     }
   }
+  const view = url.searchParams.get('view');
+  if (path === '/collections/all' && view) return page(`collection.${view}`, { collection, template: { name: 'collection', suffix: view } });
   if (path === '/collections/all') return page('collection', { collection });
   if (path === '/collections') return page('list-collections');
   if (path === '/cart') return page('cart');
@@ -252,7 +254,7 @@ async function handle(request) {
   }
   if (path === '/pages/contact') return page('page.contact', { page: { title: 'Contact', content: '' } });
   if (path === '/password') return page('password');
-  return page('404', { request: { locale: { iso_code: 'en' }, path, page_type: '404' } }, 404);
+  return page('404', {}, 404);
 }
 
 createServer(async (request, response) => {

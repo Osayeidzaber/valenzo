@@ -17,8 +17,8 @@
 {% endif %}
 
 {%- liquid
-  if request.path contains '/products/demo-' and request.page_type == '404'
-    assign page_title = request.path | split: '/products/demo-' | last | replace: '-', ' ' | capitalize
+  if template.suffix contains 'demo-'
+    assign page_title = template.suffix | remove_first: 'demo-' | replace: '-', ' ' | capitalize
   endif
   assign og_title = page_title | default: shop.name
   assign og_url = canonical_url | default: request.origin
